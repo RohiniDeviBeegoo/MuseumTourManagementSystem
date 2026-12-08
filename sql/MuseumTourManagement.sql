@@ -1,22 +1,438 @@
--- Sample data for Museum_Tour_Management (S1-25)
+/* Museum Tour Management: complete database script (CST2550)
+   Run this whole file once and on a server that does NOT already have
+   a database called Museum_Tour_Management.
+   Order: 1. Database and tables
+		  2. Stored Procedures
+		  3. Sample data											*/
+
+-- ------------------------------------------------------------------------------------------ (separator line added for clear viewing)
+/* PART 1: DATABASE AND TABLES */
+
+-- Creating the database
+CREATE DATABASE Museum_Tour_Management;
+GO
+
+-- Switching to the database in order to create tables and manipulate data
+USE Museum_Tour_Management;
+GO
+
+-- Guide: the staff member who leads a tour
+-- IDENTITY numbers each new row automatically (Microsoft, no date e)
+CREATE TABLE Guide(
+	GuideId INT IDENTITY(1,1) PRIMARY KEY, -- unique ID for each guide
+	GuideName VARCHAR(100) NOT NULL,       -- guide's full name
+	GuideLanguages VARCHAR(100),           -- languages spoken
+	Phone VARCHAR(30)				       -- guide's contact number
+);
+
+-- Exhibit: one painting, artifact or sculpture in the museum
+CREATE TABLE Exhibit(
+	ExhibitId INT IDENTITY(1,1) PRIMARY KEY, -- unique ID for each exhibit
+	ExhibitName VARCHAR(100) NOT NULL,       -- exhibit's name
+	Type VARCHAR(30),					     -- Painting, Artifact, Sculpture or Other
+	ArtistOrMaker VARCHAR(100),			     -- who made it
+	Period VARCHAR(50),					     -- when it was made
+	Origin VARCHAR(50),					     -- where it comes from
+	Theme VARCHAR(50),					     -- for example: "Anatomy"
+	Room VARCHAR(20),					     -- where it is in the museum
+	Description VARCHAR(600),                -- short text shown to visitors
+	OnDisplay BIT						     -- boolean (1 = can be seen now, 0 = in storage)
+);
+
+-- Tour: one guided tour at a set date and time
+CREATE TABLE Tour(
+	TourId INT IDENTITY(1,1) PRIMARY KEY,		-- unique ID for each tour, created automatically (for example:1, 2, 3...)
+	Title VARCHAR(100) NOT NULL,
+	Theme VARCHAR(50),			-- what the tour is about
+	StartTime DATETIME NOT NULL,-- tour date and time
+	DurationMinutes INT,		-- how long the tour lasts
+	Language VARCHAR(30),		-- language the tour is given in
+	StepFree BIT,				-- 1 = wheelchair and buggy friendly route
+	Capacity INT,				-- maximum number of people
+	BookedCount INT,			-- places already booked
+	Price DECIMAL(6,2),				-- adult ticket price
+	Status VARCHAR(10),			-- 'Scheduled' or 'Cancelled'
+	GuideId INT NOT NULL FOREIGN KEY REFERENCES Guide(GuideId) -- guide who leads it
+);
+
+-- Booking: one visitor's booking for a tour
+CREATE TABLE Booking(
+	BookingId INT IDENTITY(1,1) PRIMARY KEY,		-- unique ID for each booking, created automatically (for example:1, 2, 3...)
+	TourId INT NOT NULL FOREIGN KEY REFERENCES Tour(TourId), -- tour being booked
+	VisitorName VARCHAR(100) NOT NULL,		
+	VisitorEmail VARCHAR(100),		-- for the booking confirmation
+	Adults INT,						-- number of adult tickets
+	Children INT,					-- number of child tickets
+	Students INT,					-- number of student tickets
+	Seniors INT,					-- number of senior tickets
+	TotalPrice DECIMAL(9,2),	    -- total cost of the booking
+	BookedAt DATETIME,				-- when the booking was made
+	Status VARCHAR(20)				-- 'Confirmed' or 'Cancelled'
+);
+
+-- TourStop: link table between Tour and Exhibit (resolves the many-to-many)
+CREATE TABLE TourStop(
+	TourId INT FOREIGN KEY REFERENCES Tour(TourId),			-- which tour
+	ExhibitId INT FOREIGN KEY REFERENCES Exhibit(ExhibitId),-- which exhibit
+	StopOrder INT,											-- position on the route: 1, 2, 3...
+	PRIMARY KEY(TourId, ExhibitId)							-- composite key: the pair must be unique
+);
+
+-- ------------------------------------------------------------------------------------------ (separator line added for clear viewing)
+/* PART 2: STORED PROCEDURES */
+
+GO
+
+-- Stored procedures for Museum_Tour_Management
+-- The app only calls these stored procedures and never writes its own SQL (Microsoft, no date b)
+
+-- Stored procedures for Tour table
+-- Stored Procedure GetTours returns every tour (used by TourData.GetTours)
+CREATE OR ALTER PROCEDURE GetTours
+AS
+BEGIN
+	SELECT TourId, Title, Theme, StartTime, DurationMinutes, Language, 
+		   StepFree, Capacity, BookedCount, Price, Status, GuideId 
+	FROM Tour;
+END;
+GO
+
+-- Stored Procedure GuideExists checks whether GuideId is in the Guide table
+-- TourManager uses it before saving a tour so a tour cannot get a guide who does not exist
+CREATE OR ALTER PROCEDURE GuideExists
+	@GuideId INT
+AS
+BEGIN
+	SELECT CASE WHEN EXISTS(
+	SELECT 1 FROM Guide WHERE Guide.GuideId = @GuideId)
+	THEN 1 ELSE 0 END AS GuideExists;
+END;
+GO
+
+-- Stored Procedure SaveTour adds a new tour, then returns the new TourId that SQL Server created
+CREATE OR ALTER PROCEDURE SaveTour
+	@Title VARCHAR(100),
+	@Theme VARCHAR(50),
+	@StartTime DATETIME,
+	@DurationMinutes INT,
+	@Language VARCHAR(30),
+	@StepFree BIT,
+	@Capacity INT,
+	@BookedCount INT,
+	@Price DECIMAL(6,2),
+	@Status VARCHAR(10),
+	@GuideId INT
+AS
+BEGIN
+	INSERT INTO Tour (Title, Theme, StartTime, DurationMinutes, Language, StepFree, Capacity, BookedCount, Price, Status, GuideId)
+	VALUES (@Title, @Theme, @StartTime, @DurationMinutes, @Language, @StepFree, @Capacity, @BookedCount, @Price, @Status, @GuideId);
+
+	SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewTourId;
+END;
+GO
+
+-- Stored Procedure UpdateTour changes an existing tour's details, chosen by its TourId
+CREATE OR ALTER PROCEDURE UpdateTour
+	@TourId INT,
+	@Title VARCHAR(100),
+	@Theme VARCHAR(50),
+	@StartTime DATETIME,
+	@DurationMinutes INT,
+	@Language VARCHAR(30),
+	@StepFree BIT,
+	@Capacity INT,
+	@Price DECIMAL(6,2),
+	@GuideId INT
+AS
+BEGIN
+	UPDATE Tour
+	SET Title = @Title,
+		Theme = @Theme,
+		StartTime = @StartTime,
+		DurationMinutes = @DurationMinutes,
+		Language = @Language,
+		StepFree = @StepFree,
+		Capacity = @Capacity,
+		Price = @Price,
+		GuideId = @GuideId
+	WHERE TourId = @TourId;
+END;
+GO
+
+-- Stored Procedure DeleteTour removes a tour, chosen by its TourId
+CREATE OR ALTER PROCEDURE DeleteTour
+	@TourId INT
+AS
+BEGIN
+	DELETE FROM Tour WHERE TourId = @TourId;
+END;
+GO
+
+-- Stored Procedure CancelTour marks a tour as cancelled (changes only Status)
+CREATE OR ALTER PROCEDURE CancelTour
+	@TourId INT
+AS
+BEGIN
+	UPDATE Tour SET Status = 'Cancelled' WHERE TourId = @TourId;
+END;
+GO
+
+-- Stored procedures for Booking table
+-- Stored Procedure GetBooking returns a booking by its BookingId
+-- TourManager uses it to check whether the booking exists and how many places it had before cancelling
+CREATE OR ALTER PROCEDURE GetBooking
+	@BookingId INT
+AS
+BEGIN
+	SELECT BookingId, TourId, VisitorName, VisitorEmail, Adults, 
+	Children, Students, Seniors, TotalPrice, BookedAt, Status
+	FROM Booking
+	WHERE BookingId = @BookingId;
+END;
+GO
+
+-- Stored Procedure SaveBooking saves a booking and adds its places to the tour's BookedCount (in one transaction)
+CREATE OR ALTER PROCEDURE SaveBooking
+	@TourId INT,
+	@VisitorName VARCHAR(100),
+	@VisitorEmail VARCHAR(100),
+	@Adults INT,
+	@Children INT,
+	@Students INT,
+	@Seniors INT,
+	@TotalPrice DECIMAL(9,2),
+	@BookedAt DATETIME,
+	@Status VARCHAR(20)
+AS
+BEGIN
+	-- Booking and BookedCount are saved together or not at all (Microsoft, no date f)
+	SET XACT_ABORT ON; -- if anything fails, undo everything
+	BEGIN TRANSACTION;
+
+		-- Save the booking
+		INSERT INTO Booking(TourId, VisitorName, VisitorEmail, Adults, Children, Students, Seniors, TotalPrice, BookedAt, Status)
+		VALUES(@TourId, @VisitorName, @VisitorEmail, @Adults, @Children, @Students, @Seniors, @TotalPrice, @BookedAt, @Status);
+
+		-- Remember the new ID straight away
+		DECLARE @NewBookingId INT = CAST(SCOPE_IDENTITY() AS INT);
+
+		-- Add the places to the tour
+		UPDATE Tour
+		SET BookedCount = BookedCount + (@Adults + @Children + @Students + @Seniors)
+		WHERE TourId = @TourId;
+
+	COMMIT TRANSACTION;
+
+	SELECT @NewBookingId AS NewBookingId;
+	
+END;
+GO
+
+-- Stored Procedure CancelBooking marks a booking as Cancelled and gives its places back to the tour
+CREATE OR ALTER PROCEDURE CancelBooking
+	@BookingId INT
+AS
+BEGIN
+	-- Booking and BookedCount are saved together or not at all (Microsoft, no date f)
+	SET XACT_ABORT ON;
+	BEGIN TRANSACTION;
+
+		-- Look up the booking's tour and places (only if it is still confirmed)
+		DECLARE @TourId INT, @Places INT;
+
+		SELECT @TourId = TourId,
+			   @Places = Adults + Children + Students + Seniors
+		FROM Booking
+		WHERE BookingId = @BookingId AND Status = 'Confirmed';
+
+		-- Mark the booking as cancelled
+		UPDATE Booking
+		SET Status = 'Cancelled'
+		WHERE BookingId = @BookingId AND Status = 'Confirmed';
+
+		-- Give the places back to the tour
+		UPDATE Tour
+		SET BookedCount = BookedCount - @Places
+		WHERE TourId = @TourId;
+
+	COMMIT TRANSACTION;
+END;
+GO
+
+-- Stored procedures for Guide table
+-- Stored Procedure GetGuides returns every guide (used to fill the guide list in the Admin form)
+CREATE OR ALTER PROCEDURE GetGuides
+AS
+BEGIN
+	SELECT GuideId, GuideName, GuideLanguages, Phone 
+	FROM Guide;
+END;
+GO
+
+-- Stored Procedure SaveGuide adds a new guide, then returns the new GuideId that SQL Server created
+CREATE OR ALTER PROCEDURE SaveGuide
+	@GuideName VARCHAR(100),
+	@GuideLanguages VARCHAR(100),
+	@Phone VARCHAR(30)
+AS
+BEGIN
+	INSERT INTO Guide (GuideName, GuideLanguages, Phone)
+	VALUES (@GuideName, @GuideLanguages, @Phone);
+
+	SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewGuideId;
+END;
+GO
+
+-- Stored Procedure UpdateGuide changes an existing guide's details, chosen by its GuideId
+CREATE OR ALTER PROCEDURE UpdateGuide
+	@GuideId INT,
+	@GuideName VARCHAR(100),
+	@GuideLanguages VARCHAR(100),
+	@Phone VARCHAR(30)
+AS
+BEGIN
+	UPDATE Guide
+	SET GuideName = @GuideName,
+		GuideLanguages = @GuideLanguages,
+		Phone = @Phone
+	WHERE GuideId = @GuideId;
+END;
+GO
+
+-- Stored Procedure DeleteGuide removes a guide, chosen by its GuideId
+CREATE OR ALTER PROCEDURE DeleteGuide
+	@GuideId INT
+AS
+BEGIN
+	DELETE FROM Guide WHERE GuideId = @GuideId;
+END;
+GO
+
+
+-- Stored procedures for Exhibit table
+-- Stored Procedure GetExhibits returns every exhibit (used to fill the exhibit list in the Admin form)
+CREATE OR ALTER PROCEDURE GetExhibits
+AS
+BEGIN
+	SELECT ExhibitId, ExhibitName, Type, ArtistOrMaker, Period, 
+	Origin, Theme, Room, Description, OnDisplay
+	FROM Exhibit;
+END;
+GO
+
+-- Stored Procedure SaveExhibit adds a new exhibit, then returns the new ExhibitId that SQL Server created
+CREATE OR ALTER PROCEDURE SaveExhibit
+	@ExhibitName VARCHAR(100),
+	@Type VARCHAR(30),
+	@ArtistOrMaker VARCHAR(100),
+	@Period VARCHAR(50),
+	@Origin VARCHAR(50),
+	@Theme VARCHAR(50),
+	@Room VARCHAR(20),
+	@Description VARCHAR(600),
+	@OnDisplay BIT
+AS
+BEGIN
+	INSERT INTO Exhibit (ExhibitName, Type, ArtistOrMaker, Period, Origin, Theme, Room, Description, OnDisplay)
+	VALUES (@ExhibitName, @Type, @ArtistOrMaker, @Period, @Origin, @Theme, @Room, @Description, @OnDisplay);
+
+	SELECT CAST(SCOPE_IDENTITY() AS INT) AS NewExhibitId;
+END;
+GO
+
+-- Stored Procedure UpdateExhibit changes an existing exhibit's details, chosen by its ExhibitId
+CREATE OR ALTER PROCEDURE UpdateExhibit
+	@ExhibitId INT,
+	@ExhibitName VARCHAR(100),
+	@Type VARCHAR(30),
+	@ArtistOrMaker VARCHAR(100),
+	@Period VARCHAR(50),
+	@Origin VARCHAR(50),
+	@Theme VARCHAR(50),
+	@Room VARCHAR(20),
+	@Description VARCHAR(600),
+	@OnDisplay BIT
+AS
+BEGIN
+	UPDATE Exhibit
+	SET ExhibitName = @ExhibitName,
+		Type = @Type,
+		ArtistOrMaker = @ArtistOrMaker,
+		Period = @Period,
+		Origin = @Origin,
+		Theme = @Theme,
+		Room = @Room,
+		Description = @Description,
+		OnDisplay = @OnDisplay
+	WHERE ExhibitId = @ExhibitId;
+END;
+GO
+
+-- Stored Procedure DeleteExhibit removes an exhibit, chosen by its ExhibitId
+CREATE OR ALTER PROCEDURE DeleteExhibit
+	@ExhibitId INT
+AS
+BEGIN
+	DELETE FROM Exhibit WHERE ExhibitId = @ExhibitId;
+END;
+GO
+
+-- Stored procedures for TourStop table
+-- Stored Procedure GetTourStops returns the stops of one tour, in route order (stop 1, stop 2, stop 3...)
+CREATE OR ALTER PROCEDURE GetTourStops
+	@TourId INT
+AS
+BEGIN
+	SELECT TourId, ExhibitId, StopOrder
+	FROM TourStop
+	WHERE TourId = @TourId
+	ORDER BY StopOrder;
+END;
+GO
+
+-- Stored Procedure SaveTourStop adds an exhibit as a stop on a tour (no IDENTITY is used since both TourId and ExhibitId are the key of the table)
+CREATE OR ALTER PROCEDURE SaveTourStop
+	@TourId INT,
+	@ExhibitId INT,
+	@StopOrder INT
+AS
+BEGIN
+	INSERT INTO TourStop (TourId, ExhibitId, StopOrder)
+	VALUES (@TourId, @ExhibitId, @StopOrder);
+END;
+GO
+
+-- Stored Procedure DeleteTourStop removes one stop chosen by its TourId and ExhibitId
+CREATE OR ALTER PROCEDURE DeleteTourStop
+	@TourId INT,
+	@ExhibitId INT
+AS
+BEGIN
+	DELETE FROM TourStop 
+	WHERE TourId = @TourId AND
+		  ExhibitId = @ExhibitId;
+END;
+GO
+
+-- ------------------------------------------------------------------------------------------ (separator line added for clear viewing)
+/* PART 3: SAMPLE DATA */
+-- Sample data for Museum_Tour_Management (S1-14)
 -- Theme: Leonardo da Vinci
 -- Sources: Rohini (paintings), Laura (science, anatomy and
 -- engineering) and Vihaan (guides, tours, inventions and
 -- test-case rows), all in docs/research/.
 
--- Run ONCE, after Museum_Tour_Management_SQL_Query.sql,
--- on empty tables.
+-- This part runs on the empty tables created in Part 1.
 -- If a run fails partway, IDENTITY numbers are not given back, so delete
--- the database and run the scripts again in order: the main script,
--- then this one, then Stored_Procedures.sql.
+-- the database and run this whole file again.
 
-USE Museum_Tour_Management;
 GO
 
 -- All the inserts run as ONE transaction: either every row is added,
 -- or none is. If the script is run a second time, the Guide insert
 -- fails on a duplicate key, XACT_ABORT stops the script and undoes
 -- everything, so Tour IDs never shift and BookedCount stays correct.
+-- One transaction: if any insert fails, nothing is saved (Microsoft, no date f)
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 
