@@ -1006,5 +1006,36 @@ public sealed class TourManagerTests
         _manager.CancelBooking(1, Now);
         Assert.AreEqual(1, _bookingData.CancelCalls);
     }
+    
+    // GB01: A stored booking is found by its ID
+    [TestMethod]
+    public void GetBooking_StoredBooking_ReturnsIt()
+    {
+        SeedBooking(5, 1, 2, "Confirmed");
+        Booking found = _manager.GetBooking(5);
+        Assert.AreEqual(5, found.BookingId);
+        Assert.AreEqual(1, found.TourId);
+        Assert.AreEqual(2, found.Adults);
+    }
+
+    // GB02: An ID that isn't stored is refused
+    [TestMethod]
+    [DataRow(99)]
+    [DataRow(0)]
+    public void GetBooking_MissingId_ThrowsKeyNotFoundException(int bookingId)
+    {
+        SeedBooking(1, 1, 2, "Confirmed");
+        KeyNotFoundException ex = Assert.ThrowsExactly<KeyNotFoundException>(() => _manager.GetBooking(bookingId));
+        Assert.AreEqual("Booking not found", ex.Message);
+    }
+    
+    // GB03: A cancelled booking is still returned
+    [TestMethod]
+    public void GetBooking_CancelledBooking_StillReturned()
+    {
+        SeedBooking(3, 1, 2, "Cancelled");
+        Booking found = _manager.GetBooking(3);
+        Assert.AreEqual("Cancelled", found.Status);
+    }
 }
 

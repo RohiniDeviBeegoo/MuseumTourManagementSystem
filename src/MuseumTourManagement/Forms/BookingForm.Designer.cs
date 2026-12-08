@@ -255,7 +255,6 @@
             nudStudents.Name = "nudStudents";
             nudStudents.Size = new Size(150, 27);
             nudStudents.TabIndex = 23;
-            nudStudents.ValueChanged += nudStudents_ValueChanged;
             // 
             // label12
             // 
