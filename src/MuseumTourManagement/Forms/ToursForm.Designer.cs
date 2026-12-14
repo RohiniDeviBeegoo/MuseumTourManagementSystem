@@ -56,8 +56,13 @@
             Column12 = new DataGridViewTextBoxColumn();
             btnBookThisTour = new Button();
             btnBack = new Button();
+            grpAssisstant = new GroupBox();
+            txtQuestion = new TextBox();
+            txtAnswer = new TextBox();
+            btnAsk = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvStops).BeginInit();
+            grpAssisstant.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -315,12 +320,53 @@
             btnBack.Text = "Back";
             btnBack.UseVisualStyleBackColor = true;
             // 
+            // grpAssisstant
+            // 
+            grpAssisstant.Controls.Add(btnAsk);
+            grpAssisstant.Controls.Add(txtAnswer);
+            grpAssisstant.Controls.Add(txtQuestion);
+            grpAssisstant.Location = new Point(21, 570);
+            grpAssisstant.Name = "grpAssisstant";
+            grpAssisstant.Size = new Size(1060, 200);
+            grpAssisstant.TabIndex = 16;
+            grpAssisstant.TabStop = false;
+            grpAssisstant.Text = "Ask the assistant";
+            // 
+            // txtQuestion
+            // 
+            txtQuestion.Location = new Point(15, 30);
+            txtQuestion.MaxLength = 300;
+            txtQuestion.Name = "txtQuestion";
+            txtQuestion.PlaceholderText = "Which tours are on 1 February?";
+            txtQuestion.Size = new Size(880, 27);
+            txtQuestion.TabIndex = 0;
+            // 
+            // txtAnswer
+            // 
+            txtAnswer.Location = new Point(15, 70);
+            txtAnswer.Multiline = true;
+            txtAnswer.Name = "txtAnswer";
+            txtAnswer.ReadOnly = true;
+            txtAnswer.ScrollBars = ScrollBars.Vertical;
+            txtAnswer.Size = new Size(1025, 115);
+            txtAnswer.TabIndex = 1;
+            // 
+            // btnAsk
+            // 
+            btnAsk.Location = new Point(910, 28);
+            btnAsk.Name = "btnAsk";
+            btnAsk.Size = new Size(130, 30);
+            btnAsk.TabIndex = 2;
+            btnAsk.Text = "Ask";
+            btnAsk.UseVisualStyleBackColor = true;
+            // 
             // ToursForm
             // 
             AcceptButton = btnSearch;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1102, 703);
+            ClientSize = new Size(1102, 783);
+            Controls.Add(grpAssisstant);
             Controls.Add(btnBack);
             Controls.Add(btnBookThisTour);
             Controls.Add(dgvStops);
@@ -342,6 +388,8 @@
             Load += ToursForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvTours).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvStops).EndInit();
+            grpAssisstant.ResumeLayout(false);
+            grpAssisstant.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -376,5 +424,9 @@
         private DataGridViewTextBoxColumn Column7;
         private DataGridViewTextBoxColumn Column8;
         private DataGridViewTextBoxColumn Column9;
+        private GroupBox grpAssisstant;
+        private Button btnAsk;
+        private TextBox txtAnswer;
+        private TextBox txtQuestion;
     }
 }
