@@ -5,6 +5,7 @@ using System.Globalization;
 using MuseumTourManagement.Core.DataStructures;
 using MuseumTourManagement.Core.Models;
 using MuseumTourManagement.Data;
+using MuseumTourManagement.Agent;
 
 namespace MuseumTourManagement.Forms
 {
@@ -27,6 +28,9 @@ namespace MuseumTourManagement.Forms
         private bool _lastStepFree = false;
         private decimal? _lastMaxPrice = null;
 
+        //the AI assistant, or null when there is no API key
+        private MuseumAgent? _agent;
+
         public ToursForm(TourManager tourManager)
         {
             InitializeComponent();
@@ -46,6 +50,9 @@ namespace MuseumTourManagement.Forms
             dgvTours.SelectionChanged += dgvTours_SelectionChanged;
             btnBookThisTour.Click += btnBookThisTour_Click;
             btnBack.Click += btnBack_Click;
+            btnAsk.Click += btnAsk_Click;
+            txtQuestion.Enter += txtQuestion_Enter;
+            txtQuestion.Leave += txtQuestion_Leave;
         }
 
         //prices are shown in pounds with 2 decimals, the same as BookingForm
@@ -201,6 +208,19 @@ namespace MuseumTourManagement.Forms
             Tour[] tours = _tourManager.FilterTours(null, null, null, false, null, DateTime.Now);
             FillDropdowns(tours);
             ShowTours(tours);
+
+            //one assistant per opening of the form, so it knows today's date
+            try
+            {
+                _agent = new MuseumAgent(_tourManager, () => DateTime.Now);
+            }
+            catch (InvalidOperationException)
+            {
+                //no GEMINI_API_KEY on this computer: the rest of the form still works
+                _agent = null;
+                txtAnswer.Text = "Assistant not available";
+                btnAsk.Enabled = false;
+            }
         }
 
         //Search: reads the filters, checks the max price, then shows the matching tours
@@ -298,6 +318,56 @@ namespace MuseumTourManagement.Forms
             }
             //search again with the time now, so places left are new and started tours drop off
             SearchAgain(tour.TourId);
+        }
+
+        //while the cursor is in the question box, Enter asks the assistant instead of searching
+        private void txtQuestion_Enter(object? sender, EventArgs e)
+        {
+            AcceptButton = btnAsk;
+        }
+
+        //when the cursor leaves the question box, Enter searches the tours again
+        private void txtQuestion_Leave(object? sender, EventArgs e)
+        {
+            AcceptButton = btnSearch;
+        }
+
+
+        //Ask: sends the question to the assistant and shows its reply
+        private async void btnAsk_Click(object? sender, EventArgs e)
+        {
+            if (_agent == null)
+            {
+                return;
+            }
+            string question = txtQuestion.Text.Trim();
+            if(question == "")
+            {
+                MessageBox.Show("Please type a question.", "Tours", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtQuestion.Focus();
+                return;
+            }
+
+            //stop a second click while the assistant is answering
+            btnAsk.Enabled = false;
+            txtAnswer.Text = "Thinking...";
+            try
+            {
+                string answer = await _agent.AskAsync(question);
+                //the form may have been closed while waiting
+                if (!IsDisposed)
+                {
+                    //Gemini uses Markdown and \n; the TextBox needs plain text and Windows line breaks
+                    txtAnswer.Text = answer.Replace("**", "").Replace("\r\n", "\n").Replace("\n", Environment.NewLine);
+                }
+            }
+            finally
+            {
+                if (!IsDisposed)
+                {
+                    btnAsk.Enabled = true;
+                }
+            }
         }
 
         //Back: closes the form and returns to the main menu
