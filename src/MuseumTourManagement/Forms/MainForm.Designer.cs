@@ -48,7 +48,6 @@ partial class MainForm
         lblTitle.Size = new Size(405, 41);
         lblTitle.TabIndex = 0;
         lblTitle.Text = "Museum Tour Management";
-
         // 
         // lblSubtitle
         // 
@@ -81,7 +80,6 @@ partial class MainForm
         lblStaff.Size = new Size(43, 23);
         lblStaff.TabIndex = 3;
         lblStaff.Text = "Staff";
-
         // 
         // btnBrowseTours
         // 
@@ -92,6 +90,7 @@ partial class MainForm
         btnBrowseTours.TabIndex = 4;
         btnBrowseTours.Text = "Browse Tours";
         btnBrowseTours.UseVisualStyleBackColor = true;
+        btnBrowseTours.Click += btnBrowseTours_Click;
         // 
         // btnBookTour
         // 
@@ -102,6 +101,7 @@ partial class MainForm
         btnBookTour.TabIndex = 5;
         btnBookTour.Text = "Book a tour";
         btnBookTour.UseVisualStyleBackColor = true;
+        btnBookTour.Click += btnBookTour_Click;
         // 
         // btnManageBookings
         // 
@@ -158,7 +158,6 @@ partial class MainForm
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Museum Tour Management";
-
         ResumeLayout(false);
         PerformLayout();
     }

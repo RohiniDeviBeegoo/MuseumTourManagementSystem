@@ -36,4 +36,22 @@ public partial class MainForm : Form
     {
         Close();
     }
+
+    //Browse Tours button: opens ToursForm (S3-12)
+    private void btnBrowseTours_Click(object sender, EventArgs e)
+    {
+        using (ToursForm form = new ToursForm(_manager))
+        {
+            form.ShowDialog(this);
+        }
+    }
+
+    //Book a tour button: opens BookingForm(S3-09) with no tour picked yet
+    private void btnBookTour_Click(object sender, EventArgs e)
+    {
+        using (BookingForm form = new BookingForm(_manager))
+        {
+            form.ShowDialog(this);
+        }
+    }
 }
