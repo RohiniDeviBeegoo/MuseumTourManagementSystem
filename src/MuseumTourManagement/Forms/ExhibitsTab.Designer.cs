@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblAllExhibits = new Label();
             dgvExhibits = new DataGridView();
             colId = new DataGridViewTextBoxColumn();
@@ -71,7 +71,7 @@
             lblAllExhibits.AutoSize = true;
             lblAllExhibits.Location = new Point(17, 17);
             lblAllExhibits.Name = "lblAllExhibits";
-            lblAllExhibits.Size = new Size(92, 23);
+            lblAllExhibits.Size = new Size(93, 23);
             lblAllExhibits.TabIndex = 0;
             lblAllExhibits.Text = "All exhibits";
             // 
@@ -80,32 +80,32 @@
             dgvExhibits.AllowUserToAddRows = false;
             dgvExhibits.AllowUserToDeleteRows = false;
             dgvExhibits.AllowUserToResizeColumns = false;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(243, 238, 227);
-            dgvExhibits.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(243, 238, 227);
+            dgvExhibits.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvExhibits.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvExhibits.BackgroundColor = Color.White;
             dgvExhibits.BorderStyle = BorderStyle.None;
             dgvExhibits.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvExhibits.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle5.SelectionForeColor = Color.White;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvExhibits.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI Semibold", 10F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvExhibits.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvExhibits.ColumnHeadersHeight = 36;
             dgvExhibits.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvExhibits.Columns.AddRange(new DataGridViewColumn[] { colId, colName, colType, colRoom, colOnDisplay });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.Window;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(43, 43, 43);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(220, 230, 242);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgvExhibits.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI Semibold", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(43, 43, 43);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(220, 230, 242);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvExhibits.DefaultCellStyle = dataGridViewCellStyle3;
             dgvExhibits.EnableHeadersVisualStyles = false;
             dgvExhibits.GridColor = Color.FromArgb(226, 218, 203);
             dgvExhibits.Location = new Point(17, 46);
@@ -328,7 +328,6 @@
             txtDescription.ScrollBars = ScrollBars.Vertical;
             txtDescription.Size = new Size(281, 80);
             txtDescription.TabIndex = 19;
-            txtDescription.TabStop = false;
             // 
             // cboType
             // 
@@ -348,7 +347,7 @@
             chkOnDisplay.CheckState = CheckState.Checked;
             chkOnDisplay.Location = new Point(788, 512);
             chkOnDisplay.Name = "chkOnDisplay";
-            chkOnDisplay.Size = new Size(112, 27);
+            chkOnDisplay.Size = new Size(113, 27);
             chkOnDisplay.TabIndex = 21;
             chkOnDisplay.Text = "On display";
             chkOnDisplay.UseVisualStyleBackColor = true;
@@ -435,8 +434,7 @@
             // 
             // ExhibitsTab
             // 
-            AutoScaleDimensions = new SizeF(9F, 23F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(250, 247, 240);
             Controls.Add(btnBack);
             Controls.Add(btnClear);
@@ -465,10 +463,11 @@
             Controls.Add(lblExhibitId);
             Controls.Add(dgvExhibits);
             Controls.Add(lblAllExhibits);
-            Font = new Font("Segoe UI", 10F);
+            Font = new Font("Segoe UI Semibold", 10F);
             ForeColor = Color.FromArgb(43, 43, 43);
             Name = "ExhibitsTab";
             Size = new Size(1206, 719);
+            Load += ExhibitsTab_Load_1;
             ((System.ComponentModel.ISupportInitialize)dgvExhibits).EndInit();
             ResumeLayout(false);
             PerformLayout();

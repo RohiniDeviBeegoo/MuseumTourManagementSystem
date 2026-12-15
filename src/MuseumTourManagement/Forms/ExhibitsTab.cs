@@ -41,6 +41,14 @@ namespace MuseumTourManagement.Forms
             }
             _exhibitData = new ExhibitData();
             LoadExhibits(0);
+
+            //the grid selects its first row when the tab first appears, so clear it again once the tab is on screen
+            BeginInvoke(new Action(() =>
+            {
+                dgvExhibits.CurrentCell = null;
+                dgvExhibits.ClearSelection();
+                ClearBoxes();
+            }));
         }
 
         //reads every exhibit, shows them in the grid, then selects the given exhibit (0 = none)
@@ -121,7 +129,7 @@ namespace MuseumTourManagement.Forms
         //empties every box, ready to add a new exhibit
         private void ClearBoxes()
         {
-            txtExhibitId.Text = "";
+            txtExhibitId.Text = "(new)";
             txtName.Text = "";
             cboType.SelectedIndex = -1;
             txtArtist.Text = "";
@@ -275,6 +283,11 @@ namespace MuseumTourManagement.Forms
         private void btnBack_Click(object? sender, EventArgs e)
         {
             ParentForm?.Close();
+        }
+
+        private void ExhibitsTab_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

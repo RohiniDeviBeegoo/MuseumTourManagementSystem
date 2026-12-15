@@ -67,6 +67,8 @@
             pnlHeader = new Panel();
             lblHeader = new Label();
             pnlAccent = new Panel();
+            tabExhibits = new TabPage();
+            ucExhibits = new ExhibitsTab();
             tabAdmin.SuspendLayout();
             tabTours.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrice).BeginInit();
@@ -74,11 +76,13 @@
             ((System.ComponentModel.ISupportInitialize)nudDuration).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             pnlHeader.SuspendLayout();
+            tabExhibits.SuspendLayout();
             SuspendLayout();
             // 
             // tabAdmin
             // 
             tabAdmin.Controls.Add(tabTours);
+            tabAdmin.Controls.Add(tabExhibits);
             tabAdmin.Font = new Font("Segoe UI Semibold", 10F);
             tabAdmin.Location = new Point(12, 75);
             tabAdmin.Name = "tabAdmin";
@@ -544,6 +548,26 @@
             pnlAccent.Size = new Size(1105, 3);
             pnlAccent.TabIndex = 2;
             // 
+            // tabExhibits
+            // 
+            tabExhibits.BackColor = Color.FromArgb(250, 247, 240);
+            tabExhibits.Controls.Add(ucExhibits);
+            tabExhibits.Location = new Point(4, 32);
+            tabExhibits.Name = "tabExhibits";
+            tabExhibits.Size = new Size(1072, 625);
+            tabExhibits.TabIndex = 1;
+            tabExhibits.Text = "Exhibits";
+            // 
+            // ucExhibits
+            // 
+            ucExhibits.BackColor = Color.FromArgb(250, 247, 240);
+            ucExhibits.Dock = DockStyle.Fill;
+            ucExhibits.ForeColor = Color.FromArgb(43, 43, 43);
+            ucExhibits.Location = new Point(0, 0);
+            ucExhibits.Name = "ucExhibits";
+            ucExhibits.Size = new Size(1072, 625);
+            ucExhibits.TabIndex = 0;
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
@@ -571,6 +595,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvTours).EndInit();
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
+            tabExhibits.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -612,5 +637,7 @@
         private Panel pnlHeader;
         private Label lblHeader;
         private Panel pnlAccent;
+        private TabPage tabExhibits;
+        private ExhibitsTab ucExhibits;
     }
 }
