@@ -63,15 +63,19 @@
             btnAsk = new Button();
             txtAnswer = new TextBox();
             txtQuestion = new TextBox();
+            pnlHeader = new Panel();
+            lblHeader = new Label();
+            pnlAccent = new Panel();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvStops).BeginInit();
             grpAssisstant.SuspendLayout();
+            pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(24, 40);
+            label1.Location = new Point(22, 95);
             label1.Name = "label1";
             label1.Size = new Size(39, 23);
             label1.TabIndex = 0;
@@ -81,7 +85,7 @@
             // 
             dtpDay.Checked = false;
             dtpDay.Format = DateTimePickerFormat.Short;
-            dtpDay.Location = new Point(87, 34);
+            dtpDay.Location = new Point(85, 89);
             dtpDay.Name = "dtpDay";
             dtpDay.ShowCheckBox = true;
             dtpDay.Size = new Size(281, 30);
@@ -90,7 +94,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(405, 39);
+            label2.Location = new Point(403, 94);
             label2.Name = "label2";
             label2.Size = new Size(62, 23);
             label2.TabIndex = 2;
@@ -100,7 +104,7 @@
             // 
             cboTheme.DropDownStyle = ComboBoxStyle.DropDownList;
             cboTheme.FormattingEnabled = true;
-            cboTheme.Location = new Point(472, 31);
+            cboTheme.Location = new Point(470, 86);
             cboTheme.Name = "cboTheme";
             cboTheme.Size = new Size(169, 31);
             cboTheme.TabIndex = 3;
@@ -108,7 +112,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(685, 39);
+            label3.Location = new Point(683, 94);
             label3.Name = "label3";
             label3.Size = new Size(85, 23);
             label3.TabIndex = 4;
@@ -118,7 +122,7 @@
             // 
             cboLanguage.DropDownStyle = ComboBoxStyle.DropDownList;
             cboLanguage.FormattingEnabled = true;
-            cboLanguage.Location = new Point(775, 30);
+            cboLanguage.Location = new Point(773, 85);
             cboLanguage.Name = "cboLanguage";
             cboLanguage.Size = new Size(169, 31);
             cboLanguage.TabIndex = 5;
@@ -126,7 +130,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(24, 116);
+            label4.Location = new Point(22, 171);
             label4.Name = "label4";
             label4.Size = new Size(108, 23);
             label4.TabIndex = 6;
@@ -135,7 +139,7 @@
             // txtMaxPrice
             // 
             txtMaxPrice.BorderStyle = BorderStyle.FixedSingle;
-            txtMaxPrice.Location = new Point(135, 113);
+            txtMaxPrice.Location = new Point(133, 168);
             txtMaxPrice.MaxLength = 7;
             txtMaxPrice.Name = "txtMaxPrice";
             txtMaxPrice.Size = new Size(140, 30);
@@ -144,7 +148,7 @@
             // chkStepFree
             // 
             chkStepFree.AutoSize = true;
-            chkStepFree.Location = new Point(334, 118);
+            chkStepFree.Location = new Point(332, 173);
             chkStepFree.Name = "chkStepFree";
             chkStepFree.Size = new Size(138, 27);
             chkStepFree.TabIndex = 8;
@@ -156,10 +160,11 @@
             btnSearch.BackColor = Color.FromArgb(31, 58, 95);
             btnSearch.Cursor = Cursors.Hand;
             btnSearch.FlatAppearance.BorderSize = 0;
+            btnSearch.FlatAppearance.MouseOverBackColor = Color.FromArgb(46, 85, 133);
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Segoe UI Semibold", 10F);
             btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(520, 115);
+            btnSearch.Location = new Point(518, 170);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(130, 36);
             btnSearch.TabIndex = 9;
@@ -171,10 +176,11 @@
             btnClear.BackColor = Color.White;
             btnClear.Cursor = Cursors.Hand;
             btnClear.FlatAppearance.BorderColor = Color.FromArgb(31, 58, 95);
+            btnClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(243, 238, 227);
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.Font = new Font("Segoe UI Semibold", 10F);
             btnClear.ForeColor = Color.FromArgb(31, 58, 95);
-            btnClear.Location = new Point(663, 115);
+            btnClear.Location = new Point(661, 170);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(130, 36);
             btnClear.TabIndex = 10;
@@ -194,7 +200,7 @@
             dgvTours.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI Semibold", 10F);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(31, 58, 95);
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
@@ -213,7 +219,7 @@
             dgvTours.DefaultCellStyle = dataGridViewCellStyle3;
             dgvTours.EnableHeadersVisualStyles = false;
             dgvTours.GridColor = Color.FromArgb(226, 218, 203);
-            dgvTours.Location = new Point(24, 172);
+            dgvTours.Location = new Point(22, 227);
             dgvTours.MultiSelect = false;
             dgvTours.Name = "dgvTours";
             dgvTours.ReadOnly = true;
@@ -301,7 +307,7 @@
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI Semibold", 11F);
             label5.ForeColor = Color.FromArgb(31, 58, 95);
-            label5.Location = new Point(24, 420);
+            label5.Location = new Point(22, 475);
             label5.Name = "label5";
             label5.Size = new Size(234, 25);
             label5.TabIndex = 12;
@@ -324,7 +330,7 @@
             dgvStops.DefaultCellStyle = dataGridViewCellStyle3;
             dgvStops.EnableHeadersVisualStyles = false;
             dgvStops.GridColor = Color.FromArgb(226, 218, 203);
-            dgvStops.Location = new Point(24, 448);
+            dgvStops.Location = new Point(22, 503);
             dgvStops.MultiSelect = false;
             dgvStops.Name = "dgvStops";
             dgvStops.ReadOnly = true;
@@ -362,10 +368,11 @@
             btnBookThisTour.Cursor = Cursors.Hand;
             btnBookThisTour.Enabled = false;
             btnBookThisTour.FlatAppearance.BorderSize = 0;
+            btnBookThisTour.FlatAppearance.MouseOverBackColor = Color.FromArgb(46, 85, 133);
             btnBookThisTour.FlatStyle = FlatStyle.Flat;
             btnBookThisTour.Font = new Font("Segoe UI Semibold", 10F);
             btnBookThisTour.ForeColor = Color.White;
-            btnBookThisTour.Location = new Point(1012, 483);
+            btnBookThisTour.Location = new Point(1084, 538);
             btnBookThisTour.Name = "btnBookThisTour";
             btnBookThisTour.Size = new Size(130, 36);
             btnBookThisTour.TabIndex = 14;
@@ -377,10 +384,11 @@
             btnBack.BackColor = Color.White;
             btnBack.Cursor = Cursors.Hand;
             btnBack.FlatAppearance.BorderColor = Color.FromArgb(31, 58, 95);
+            btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(243, 238, 227);
             btnBack.FlatStyle = FlatStyle.Flat;
             btnBack.Font = new Font("Segoe UI Semibold", 10F);
             btnBack.ForeColor = Color.FromArgb(31, 58, 95);
-            btnBack.Location = new Point(1012, 552);
+            btnBack.Location = new Point(1084, 607);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(130, 36);
             btnBack.TabIndex = 15;
@@ -394,7 +402,7 @@
             grpAssisstant.Controls.Add(txtQuestion);
             grpAssisstant.Font = new Font("Segoe UI Semibold", 10F);
             grpAssisstant.ForeColor = Color.FromArgb(31, 58, 95);
-            grpAssisstant.Location = new Point(24, 656);
+            grpAssisstant.Location = new Point(22, 711);
             grpAssisstant.Name = "grpAssisstant";
             grpAssisstant.Size = new Size(1192, 230);
             grpAssisstant.TabIndex = 16;
@@ -406,6 +414,7 @@
             btnAsk.BackColor = Color.FromArgb(31, 58, 95);
             btnAsk.Cursor = Cursors.Hand;
             btnAsk.FlatAppearance.BorderSize = 0;
+            btnAsk.FlatAppearance.MouseOverBackColor = Color.FromArgb(46, 85, 133);
             btnAsk.FlatStyle = FlatStyle.Flat;
             btnAsk.Font = new Font("Segoe UI Semibold", 10F);
             btnAsk.ForeColor = Color.White;
@@ -438,13 +447,46 @@
             txtQuestion.Size = new Size(990, 30);
             txtQuestion.TabIndex = 0;
             // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(31, 58, 95);
+            pnlHeader.Controls.Add(lblHeader);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(1236, 60);
+            pnlHeader.TabIndex = 17;
+            // 
+            // lblHeader
+            // 
+            lblHeader.AutoSize = true;
+            lblHeader.Font = new Font("Georgia", 18F, FontStyle.Bold);
+            lblHeader.ForeColor = Color.White;
+            lblHeader.Location = new Point(16, 12);
+            lblHeader.Name = "lblHeader";
+            lblHeader.Size = new Size(106, 35);
+            lblHeader.TabIndex = 0;
+            lblHeader.Text = "Tours";
+            // 
+            // pnlAccent
+            // 
+            pnlAccent.BackColor = Color.FromArgb(201, 162, 39);
+            pnlAccent.Dock = DockStyle.Top;
+            pnlAccent.Location = new Point(0, 60);
+            pnlAccent.Name = "pnlAccent";
+            pnlAccent.Size = new Size(1236, 3);
+            pnlAccent.TabIndex = 18;
+            // 
             // ToursForm
             // 
             AcceptButton = btnSearch;
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 247, 240);
-            ClientSize = new Size(1240, 900);
+            CancelButton = btnBack;
+            ClientSize = new Size(1236, 1020);
+            Controls.Add(pnlAccent);
+            Controls.Add(pnlHeader);
             Controls.Add(grpAssisstant);
             Controls.Add(btnBack);
             Controls.Add(btnBookThisTour);
@@ -471,6 +513,8 @@
             ((System.ComponentModel.ISupportInitialize)dgvStops).EndInit();
             grpAssisstant.ResumeLayout(false);
             grpAssisstant.PerformLayout();
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -509,5 +553,8 @@
         private Button btnAsk;
         private TextBox txtAnswer;
         private TextBox txtQuestion;
+        private Panel pnlHeader;
+        private Label lblHeader;
+        private Panel pnlAccent;
     }
 }
