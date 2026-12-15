@@ -16,6 +16,10 @@ namespace MuseumTourManagement.Forms
         public AdminForm(TourManager manager)
         {
             InitializeComponent();
+            FormStyle.GreyWhenDisabled(btnAdd);
+            FormStyle.GreyWhenDisabled(btnUpdate);
+            FormStyle.GreyWhenDisabled(btnCancelTour);
+            FormStyle.GreyWhenDisabled(btnRemove);
             _manager = manager;
         }
 
