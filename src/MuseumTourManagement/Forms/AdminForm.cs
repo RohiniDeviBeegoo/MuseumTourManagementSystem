@@ -189,7 +189,7 @@ namespace MuseumTourManagement.Forms
             t.DurationMinutes = (int)nudDuration.Value;
             t.GuideId = Convert.ToInt32(cboGuide.SelectedValue);
             t.Capacity = (int)nudCapacity.Value;
-            t.Price = nudPrice.Value;
+            t.Price = Math.Round(nudPrice.Value, 2, MidpointRounding.AwayFromZero);
             t.StepFree = chkStepFree.Checked;
 
             return t;
