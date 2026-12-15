@@ -34,6 +34,11 @@ namespace MuseumTourManagement.Forms
         public ToursForm(TourManager tourManager)
         {
             InitializeComponent();
+
+            //disabled buttons turn grey (Flat buttons keep their colour otherwise)
+            FormStyle.GreyWhenDisabled(btnBookThisTour);
+            FormStyle.GreyWhenDisabled(btnAsk);
+
             //the rows must stay in the same order as _shownTours, sorted by start time with our merge sort
             foreach (DataGridViewColumn col in dgvTours.Columns)
             {
