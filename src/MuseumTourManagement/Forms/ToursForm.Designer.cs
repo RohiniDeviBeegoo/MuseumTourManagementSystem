@@ -459,14 +459,15 @@
             // 
             // lblHeader
             // 
-            lblHeader.AutoSize = true;
+            lblHeader.Dock = DockStyle.Fill;
             lblHeader.Font = new Font("Georgia", 18F, FontStyle.Bold);
             lblHeader.ForeColor = Color.White;
-            lblHeader.Location = new Point(16, 12);
+            lblHeader.Location = new Point(0, 0);
             lblHeader.Name = "lblHeader";
-            lblHeader.Size = new Size(106, 35);
+            lblHeader.Size = new Size(1236, 60);
             lblHeader.TabIndex = 0;
             lblHeader.Text = "Tours";
+            lblHeader.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlAccent
             // 
@@ -484,7 +485,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 247, 240);
             CancelButton = btnBack;
-            ClientSize = new Size(1236, 1020);
+            ClientSize = new Size(1236, 963);
             Controls.Add(pnlAccent);
             Controls.Add(pnlHeader);
             Controls.Add(grpAssisstant);
@@ -514,7 +515,6 @@
             grpAssisstant.ResumeLayout(false);
             grpAssisstant.PerformLayout();
             pnlHeader.ResumeLayout(false);
-            pnlHeader.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
