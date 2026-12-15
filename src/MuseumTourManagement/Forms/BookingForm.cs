@@ -18,6 +18,7 @@ namespace MuseumTourManagement.Forms
         public BookingForm(TourManager tourManager, int startTourId = 0)
         {
             InitializeComponent();
+            FormStyle.GreyWhenDisabled(btnConfirm);
             _tourManager = tourManager;
             _startTourId = startTourId;
 
