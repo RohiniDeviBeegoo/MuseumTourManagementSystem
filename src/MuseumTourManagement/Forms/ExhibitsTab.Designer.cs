@@ -58,6 +58,11 @@
             txtDescription = new TextBox();
             cboType = new ComboBox();
             chkOnDisplay = new CheckBox();
+            btnAdd = new Button();
+            btnUpdate = new Button();
+            btnRemove = new Button();
+            btnClear = new Button();
+            btnBack = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvExhibits).BeginInit();
             SuspendLayout();
             // 
@@ -84,7 +89,7 @@
             dgvExhibits.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle5.BackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI Semibold", 10F);
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F);
             dataGridViewCellStyle5.ForeColor = Color.White;
             dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(31, 58, 95);
             dataGridViewCellStyle5.SelectionForeColor = Color.White;
@@ -348,11 +353,96 @@
             chkOnDisplay.Text = "On display";
             chkOnDisplay.UseVisualStyleBackColor = true;
             // 
+            // btnAdd
+            // 
+            btnAdd.BackColor = Color.FromArgb(31, 58, 95);
+            btnAdd.Cursor = Cursors.Hand;
+            btnAdd.FlatAppearance.BorderSize = 0;
+            btnAdd.FlatAppearance.MouseOverBackColor = Color.FromArgb(46, 85, 133);
+            btnAdd.FlatStyle = FlatStyle.Flat;
+            btnAdd.Font = new Font("Segoe UI Semibold", 10F);
+            btnAdd.ForeColor = Color.White;
+            btnAdd.Location = new Point(17, 460);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(112, 34);
+            btnAdd.TabIndex = 22;
+            btnAdd.Text = "Add";
+            btnAdd.UseVisualStyleBackColor = false;
+            // 
+            // btnUpdate
+            // 
+            btnUpdate.BackColor = Color.FromArgb(31, 58, 95);
+            btnUpdate.Cursor = Cursors.Hand;
+            btnUpdate.FlatAppearance.BorderSize = 0;
+            btnUpdate.FlatAppearance.MouseOverBackColor = Color.FromArgb(46, 85, 133);
+            btnUpdate.FlatStyle = FlatStyle.Flat;
+            btnUpdate.Font = new Font("Segoe UI Semibold", 10F);
+            btnUpdate.ForeColor = Color.White;
+            btnUpdate.Location = new Point(17, 523);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(112, 34);
+            btnUpdate.TabIndex = 23;
+            btnUpdate.Text = "Update";
+            btnUpdate.UseVisualStyleBackColor = false;
+            // 
+            // btnRemove
+            // 
+            btnRemove.BackColor = Color.FromArgb(162, 59, 42);
+            btnRemove.Cursor = Cursors.Hand;
+            btnRemove.FlatAppearance.BorderSize = 0;
+            btnRemove.FlatAppearance.MouseOverBackColor = Color.FromArgb(138, 48, 34);
+            btnRemove.FlatStyle = FlatStyle.Flat;
+            btnRemove.Font = new Font("Segoe UI Semibold", 10F);
+            btnRemove.ForeColor = Color.White;
+            btnRemove.Location = new Point(208, 523);
+            btnRemove.Name = "btnRemove";
+            btnRemove.Size = new Size(112, 34);
+            btnRemove.TabIndex = 24;
+            btnRemove.Text = "Remove";
+            btnRemove.UseVisualStyleBackColor = false;
+            // 
+            // btnClear
+            // 
+            btnClear.BackColor = Color.White;
+            btnClear.Cursor = Cursors.Hand;
+            btnClear.FlatAppearance.BorderColor = Color.FromArgb(31, 58, 95);
+            btnClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(243, 238, 227);
+            btnClear.FlatStyle = FlatStyle.Flat;
+            btnClear.Font = new Font("Segoe UI Semibold", 10F);
+            btnClear.ForeColor = Color.FromArgb(31, 58, 95);
+            btnClear.Location = new Point(399, 460);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(112, 34);
+            btnClear.TabIndex = 25;
+            btnClear.Text = "Clear";
+            btnClear.UseVisualStyleBackColor = false;
+            // 
+            // btnBack
+            // 
+            btnBack.BackColor = Color.White;
+            btnBack.Cursor = Cursors.Hand;
+            btnBack.FlatAppearance.BorderColor = Color.FromArgb(31, 58, 95);
+            btnBack.FlatAppearance.MouseOverBackColor = Color.FromArgb(243, 238, 227);
+            btnBack.FlatStyle = FlatStyle.Flat;
+            btnBack.Font = new Font("Segoe UI Semibold", 10F);
+            btnBack.ForeColor = Color.FromArgb(31, 58, 95);
+            btnBack.Location = new Point(399, 523);
+            btnBack.Name = "btnBack";
+            btnBack.Size = new Size(112, 34);
+            btnBack.TabIndex = 26;
+            btnBack.Text = "Back";
+            btnBack.UseVisualStyleBackColor = false;
+            // 
             // ExhibitsTab
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 247, 240);
+            Controls.Add(btnBack);
+            Controls.Add(btnClear);
+            Controls.Add(btnRemove);
+            Controls.Add(btnUpdate);
+            Controls.Add(btnAdd);
             Controls.Add(chkOnDisplay);
             Controls.Add(cboType);
             Controls.Add(txtDescription);
@@ -413,5 +503,10 @@
         private TextBox txtDescription;
         private ComboBox cboType;
         private CheckBox chkOnDisplay;
+        private Button btnAdd;
+        private Button btnUpdate;
+        private Button btnRemove;
+        private Button btnClear;
+        private Button btnBack;
     }
 }
