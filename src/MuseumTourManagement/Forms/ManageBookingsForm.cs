@@ -13,6 +13,7 @@ namespace MuseumTourManagement.Forms
         public ManageBookingsForm(TourManager manager)
         {
             InitializeComponent();
+            FormStyle.GreyWhenDisabled(btnCancelBooking);
             _manager = manager;
         }
 
