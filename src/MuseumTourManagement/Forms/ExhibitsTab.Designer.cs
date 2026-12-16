@@ -434,7 +434,7 @@
             // 
             // ExhibitsTab
             // 
-            AutoScaleMode = AutoScaleMode.None;
+            AutoScaleMode = AutoScaleMode.Inherit;
             BackColor = Color.FromArgb(250, 247, 240);
             Controls.Add(btnBack);
             Controls.Add(btnClear);
@@ -466,7 +466,7 @@
             Font = new Font("Segoe UI Semibold", 10F);
             ForeColor = Color.FromArgb(43, 43, 43);
             Name = "ExhibitsTab";
-            Size = new Size(1206, 719);
+            Size = new Size(1072, 625);
             Load += ExhibitsTab_Load_1;
             ((System.ComponentModel.ISupportInitialize)dgvExhibits).EndInit();
             ResumeLayout(false);
