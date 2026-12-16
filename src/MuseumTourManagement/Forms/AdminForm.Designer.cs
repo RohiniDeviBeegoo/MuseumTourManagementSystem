@@ -69,6 +69,8 @@
             pnlAccent = new Panel();
             tabExhibits = new TabPage();
             ucExhibits = new ExhibitsTab();
+            tabGuides = new TabPage();
+            ucGuides = new GuidesTab();
             tabAdmin.SuspendLayout();
             tabTours.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrice).BeginInit();
@@ -77,12 +79,14 @@
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
             pnlHeader.SuspendLayout();
             tabExhibits.SuspendLayout();
+            tabGuides.SuspendLayout();
             SuspendLayout();
             // 
             // tabAdmin
             // 
             tabAdmin.Controls.Add(tabTours);
             tabAdmin.Controls.Add(tabExhibits);
+            tabAdmin.Controls.Add(tabGuides);
             tabAdmin.Font = new Font("Segoe UI Semibold", 10F);
             tabAdmin.Location = new Point(12, 75);
             tabAdmin.Name = "tabAdmin";
@@ -568,6 +572,26 @@
             ucExhibits.Size = new Size(1072, 625);
             ucExhibits.TabIndex = 0;
             // 
+            // tabGuides
+            // 
+            tabGuides.BackColor = Color.FromArgb(250, 247, 240);
+            tabGuides.Controls.Add(ucGuides);
+            tabGuides.Location = new Point(4, 32);
+            tabGuides.Name = "tabGuides";
+            tabGuides.Size = new Size(1072, 625);
+            tabGuides.TabIndex = 2;
+            tabGuides.Text = "Guides";
+            // 
+            // ucGuides
+            // 
+            ucGuides.BackColor = Color.FromArgb(250, 247, 240);
+            ucGuides.Dock = DockStyle.Fill;
+            ucGuides.ForeColor = Color.FromArgb(43, 43, 43);
+            ucGuides.Location = new Point(0, 0);
+            ucGuides.Name = "ucGuides";
+            ucGuides.Size = new Size(1072, 625);
+            ucGuides.TabIndex = 0;
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
@@ -596,6 +620,7 @@
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             tabExhibits.ResumeLayout(false);
+            tabGuides.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -639,5 +664,7 @@
         private Panel pnlAccent;
         private TabPage tabExhibits;
         private ExhibitsTab ucExhibits;
+        private TabPage tabGuides;
+        private GuidesTab ucGuides;
     }
 }
