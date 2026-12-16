@@ -1,6 +1,7 @@
 using MuseumTourManagement.Core.Models;
 namespace MuseumTourManagement.Tests;
 
+// Unit tests for the calculated properties, written with MSTest (Microsoft, 2025a)
 [TestClass]
 public sealed class ModelTests
 {

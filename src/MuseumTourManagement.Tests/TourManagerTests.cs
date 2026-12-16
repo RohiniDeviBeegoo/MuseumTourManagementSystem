@@ -5,6 +5,7 @@ using System.Globalization;
 
 namespace MuseumTourManagement.Tests;
 
+// Each limit is tested just below, at and just above it (Myers, Sandler and Badgett, 2011); DataRow cases (Microsoft, 2026)
 [TestClass]
 public sealed class TourManagerTests
 {

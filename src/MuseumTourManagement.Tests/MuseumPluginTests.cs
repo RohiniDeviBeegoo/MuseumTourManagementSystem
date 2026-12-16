@@ -6,6 +6,7 @@ using MuseumTourManagement.Tests.Fakes;
 
 namespace MuseumTourManagement.Tests;
 
+// The arms are tested with fake data and no Gemini call, written with MSTest (Microsoft, 2025a)
 [TestClass]
 public sealed class MuseumPluginTests
 {
