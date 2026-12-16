@@ -559,13 +559,13 @@ SET IDENTITY_INSERT Exhibit OFF;
 -- Test cases: tour 1 is full (20 of 20), tour 4 is empty,
 -- tour 5 is Cancelled, tour 7 has exactly 1 place left, tours 1-3 share a day.
 INSERT INTO Tour (Title, Theme, StartTime, DurationMinutes, Language, StepFree, Capacity, BookedCount, Price, Status, GuideId) VALUES
-('The Painter''s Eye', 'Painting', '2027-02-01T10:00:00', 60, 'English', 1, 20, 20, 15.00, 'Scheduled', 1),   -- tour 1
-('Inside the Inventor''s Workshop', 'Invention', '2027-02-01T11:30:00', 75, 'English', 1, 15, 6, 12.00, 'Scheduled', 3),   -- tour 2
-('L''occhio del pittore', 'Painting', '2027-02-01T14:00:00', 60, 'Italian', 1, 20, 4, 15.00, 'Scheduled', 4),   -- tour 3
-('Le corps humain', 'Anatomy', '2027-02-02T10:00:00', 45, 'French', 0, 12, 0, 10.00, 'Scheduled', 2),   -- tour 4
-('Notebooks of Nature', 'Science', '2027-02-02T15:00:00', 45, 'English', 0, 15, 3, 10.00, 'Cancelled', 3),   -- tour 5
-('Leonardo Highlights', 'Mixed', '2027-02-03T10:30:00', 90, 'English', 0, 20, 12, 20.00, 'Scheduled', 1),   -- tour 6
-('Faith and Light', 'Religious Art', '2027-02-03T14:00:00', 60, 'English', 1, 6, 5, 15.00, 'Scheduled', 2);   -- tour 7
+('The Painter''s Eye', 'Painting', '2027-06-28T10:00:00', 60, 'English', 1, 20, 20, 15.00, 'Scheduled', 1),   -- tour 1
+('Inside the Inventor''s Workshop', 'Invention', '2027-06-28T11:30:00', 75, 'English', 1, 15, 6, 12.00, 'Scheduled', 3),   -- tour 2
+('L''occhio del pittore', 'Painting', '2027-06-28T14:00:00', 60, 'Italian', 1, 20, 4, 15.00, 'Scheduled', 4),   -- tour 3
+('Le corps humain', 'Anatomy', '2027-06-29T10:00:00', 45, 'French', 0, 12, 0, 10.00, 'Scheduled', 2),   -- tour 4
+('Notebooks of Nature', 'Science', '2027-06-29T15:00:00', 45, 'English', 0, 15, 3, 10.00, 'Cancelled', 3),   -- tour 5
+('Leonardo Highlights', 'Mixed', '2027-06-30T10:30:00', 90, 'English', 0, 20, 12, 20.00, 'Scheduled', 1),   -- tour 6
+('Faith and Light', 'Religious Art', '2027-06-30T14:00:00', 60, 'English', 1, 6, 5, 15.00, 'Scheduled', 2);   -- tour 7
 
 
 -- Booking: BookingId is IDENTITY, so it is LEFT OUT here.
