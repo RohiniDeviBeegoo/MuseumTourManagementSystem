@@ -83,6 +83,7 @@
             dataGridViewCellStyle1.BackColor = Color.FromArgb(243, 238, 227);
             dgvExhibits.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvExhibits.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvExhibits.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvExhibits.BackgroundColor = Color.White;
             dgvExhibits.BorderStyle = BorderStyle.None;
             dgvExhibits.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
