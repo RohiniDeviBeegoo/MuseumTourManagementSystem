@@ -104,6 +104,7 @@ namespace MuseumTourManagement.Forms
             dgvGuides.RowHeadersVisible = false;
             dgvGuides.RowHeadersWidth = 51;
             dgvGuides.RowTemplate.Height = 30;
+            dgvGuides.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvGuides.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvGuides.Size = new Size(529, 380);
             dgvGuides.StandardTab = true;

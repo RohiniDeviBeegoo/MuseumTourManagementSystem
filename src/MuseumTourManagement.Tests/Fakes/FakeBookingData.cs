@@ -3,6 +3,7 @@ using MuseumTourManagement.Core.Models;
 
 namespace MuseumTourManagement.Tests.Fakes;
 
+// Fake data class in place of the database, so the tests are fast and repeatable (Microsoft, 2025b)
 public class FakeBookingData : IBookingData
 {
     // Bookings stored in the fake, using an array
