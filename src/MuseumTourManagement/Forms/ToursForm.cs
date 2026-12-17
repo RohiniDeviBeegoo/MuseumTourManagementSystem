@@ -43,6 +43,10 @@ namespace MuseumTourManagement.Forms
             FormStyle.NoHeaderSort(dgvTours);
             FormStyle.NoHeaderSort(dgvStops);
 
+            //Tab moves on to the next field instead of the next cell (the same as the Admin tabs)
+            dgvTours.StandardTab = true;
+            dgvStops.StandardTab = true;
+
             _tourManager = tourManager;
             btnSearch.Click += btnSearch_Click;
             btnClear.Click += btnClear_Click;
