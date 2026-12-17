@@ -308,10 +308,9 @@ namespace MuseumTourManagement.Forms
             // 
             // GuidesTab
             // 
-            AutoScaleDimensions = new SizeF(9F, 23F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.Inherit;
             BackColor = Color.FromArgb(250, 247, 240);
-            Font = new Font("Segoe UI", 10F);
+            Font = new Font("Segoe UI Semibold", 10F);
             ForeColor = Color.FromArgb(43, 43, 43);
             Controls.Add(btnBack);
             Controls.Add(btnRemove);
