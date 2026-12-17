@@ -512,6 +512,7 @@
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterParent;
             Name = "ToursForm";
             Text = "Tours";
             Load += ToursForm_Load;
