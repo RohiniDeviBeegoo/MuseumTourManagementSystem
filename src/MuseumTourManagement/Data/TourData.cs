@@ -9,6 +9,7 @@ namespace MuseumTourManagement.Data
 {
     // TourData talks to the database for TourManager using the stored procedures.
     // It follows ITourData, so TourManager never needs to know about SQL.
+    // Calls stored procedures with typed parameters to prevent SQL injection (Microsoft, no date b; Microsoft, no date c; Microsoft, no date g)
     public class TourData : ITourData
     {
         // Reading the connection string once from App.config

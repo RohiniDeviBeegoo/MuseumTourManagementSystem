@@ -10,6 +10,7 @@ namespace MuseumTourManagement.Agent
 {
     // MuseumAgent connects the AI to our 3 arms in MuseumPlugin
     // Today's date is set when the agent is created, so the form creates a new agent each time it opens
+    // AI agent built with Semantic Kernel (Eissa, 2025; Microsoft, no date d), connected to Gemini through its OpenAI-compatible endpoint (Google, no date)
     public class MuseumAgent
     {
         private const int MaxMessages = 10; // keep the system message + the last 10 messages
