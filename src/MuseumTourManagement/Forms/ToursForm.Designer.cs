@@ -208,7 +208,7 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvTours.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTours.ColumnHeadersHeight = 36;
-            dgvTours.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTours.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvTours.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5, Column6, Column7, Column8, Column9 });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
@@ -327,7 +327,7 @@
             dgvStops.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
             dgvStops.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvStops.ColumnHeadersHeight = 36;
-            dgvStops.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvStops.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvStops.Columns.AddRange(new DataGridViewColumn[] { Column10, Column11, Column12 });
             dgvStops.DefaultCellStyle = dataGridViewCellStyle3;
             dgvStops.EnableHeadersVisualStyles = false;
@@ -509,8 +509,9 @@
             Controls.Add(label1);
             Font = new Font("Segoe UI", 10F);
             ForeColor = Color.FromArgb(43, 43, 43);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
+            MinimizeBox = false;
             Name = "ToursForm";
             Text = "Tours";
             Load += ToursForm_Load;
