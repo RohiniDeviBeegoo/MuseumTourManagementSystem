@@ -43,6 +43,7 @@ namespace MuseumTourManagement.Agent
             _history.AddSystemMessage(
                 "You are the Da Vinci Museum tour assistant. Today is "
                 + getNow().ToString("dddd yyyy-MM-dd", CultureInfo.InvariantCulture) + ". "
+                + "If a date has no year, use the next time that date comes after today. "
                 + "Answer only using the museum functions. You cannot book or cancel; "
                 + "tell visitors to use the booking form for that. "
                 + "If a function returns nothing, say so. Never invent tours or prices. "
