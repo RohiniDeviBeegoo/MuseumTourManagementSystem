@@ -25,10 +25,14 @@ namespace MuseumTourManagement.Forms
             btnRemove.Click += btnRemove_Click;
             btnClear.Click += btnClear_Click;
             btnBack.Click += btnBack_Click;
+
             //disabled buttons turn grey (Flat buttons keep their colour otherwise)
             FormStyle.GreyWhenDisabled(btnAdd);
             FormStyle.GreyWhenDisabled(btnUpdate);
             FormStyle.GreyWhenDisabled(btnRemove);
+
+            //clicking a column header must not re-order the rows
+            FormStyle.NoHeaderSort(dgvExhibits);
         }
 
         //when the tab opens: read every exhibit from the database
@@ -283,11 +287,6 @@ namespace MuseumTourManagement.Forms
         private void btnBack_Click(object? sender, EventArgs e)
         {
             ParentForm?.Close();
-        }
-
-        private void ExhibitsTab_Load_1(object sender, EventArgs e)
-        {
-
         }
     }
 }

@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             label1 = new Label();
             dtpDay = new DateTimePicker();
             label2 = new Label();
@@ -191,33 +191,33 @@
             // 
             dgvTours.AllowUserToAddRows = false;
             dgvTours.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(243, 238, 227);
-            dgvTours.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(243, 238, 227);
+            dgvTours.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvTours.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTours.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvTours.BackgroundColor = Color.White;
             dgvTours.BorderStyle = BorderStyle.None;
             dgvTours.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvTours.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvTours.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvTours.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTours.ColumnHeadersHeight = 36;
             dgvTours.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvTours.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Column5, Column6, Column7, Column8, Column9 });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.Window;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 10F);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(43, 43, 43);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(220, 230, 242);
-            dataGridViewCellStyle6.SelectionForeColor = Color.FromArgb(31, 58, 95);
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dgvTours.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.Window;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
+            dataGridViewCellStyle3.ForeColor = Color.FromArgb(43, 43, 43);
+            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(220, 230, 242);
+            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(31, 58, 95);
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dgvTours.DefaultCellStyle = dataGridViewCellStyle3;
             dgvTours.EnableHeadersVisualStyles = false;
             dgvTours.GridColor = Color.FromArgb(226, 218, 203);
             dgvTours.Location = new Point(22, 227);
@@ -318,18 +318,18 @@
             // 
             dgvStops.AllowUserToAddRows = false;
             dgvStops.AllowUserToDeleteRows = false;
-            dgvStops.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dgvStops.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvStops.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvStops.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvStops.BackgroundColor = Color.White;
             dgvStops.BorderStyle = BorderStyle.None;
             dgvStops.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             dgvStops.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgvStops.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dgvStops.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvStops.ColumnHeadersHeight = 36;
             dgvStops.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvStops.Columns.AddRange(new DataGridViewColumn[] { Column10, Column11, Column12 });
-            dgvStops.DefaultCellStyle = dataGridViewCellStyle6;
+            dgvStops.DefaultCellStyle = dataGridViewCellStyle3;
             dgvStops.EnableHeadersVisualStyles = false;
             dgvStops.GridColor = Color.FromArgb(226, 218, 203);
             dgvStops.Location = new Point(22, 503);
@@ -509,6 +509,8 @@
             Controls.Add(label1);
             Font = new Font("Segoe UI", 10F);
             ForeColor = Color.FromArgb(43, 43, 43);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "ToursForm";
             Text = "Tours";
             Load += ToursForm_Load;

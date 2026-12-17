@@ -22,5 +22,14 @@ namespace MuseumTourManagement.Forms
                 button.BackColor = greyBack;
             }
         }
+
+        //Stops a grid from sorting its rows when a column header is clicked
+        public static void NoHeaderSort(DataGridView grid)
+        {
+            foreach (DataGridViewColumn column in grid.Columns)
+            {
+                column.SortMode = DataGridViewColumnSortMode.NotSortable;
+            }
+        }
     }
 }

@@ -39,16 +39,10 @@ namespace MuseumTourManagement.Forms
             FormStyle.GreyWhenDisabled(btnBookThisTour);
             FormStyle.GreyWhenDisabled(btnAsk);
 
-            //the rows must stay in the same order as _shownTours, sorted by start time with our merge sort
-            foreach (DataGridViewColumn col in dgvTours.Columns)
-            {
-                col.SortMode = DataGridViewColumnSortMode.NotSortable;
-            }
-            //the route must stay in stop order
-            foreach (DataGridViewColumn col in dgvStops.Columns)
-            {
-                col.SortMode = DataGridViewColumnSortMode.NotSortable;
-            }
+            //the rows must stay in the same order as _shownTours (merge sort by start time), and the route in stop order
+            FormStyle.NoHeaderSort(dgvTours);
+            FormStyle.NoHeaderSort(dgvStops);
+
             _tourManager = tourManager;
             btnSearch.Click += btnSearch_Click;
             btnClear.Click += btnClear_Click;
