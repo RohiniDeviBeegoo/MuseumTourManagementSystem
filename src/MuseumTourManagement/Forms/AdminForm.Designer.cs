@@ -492,7 +492,6 @@
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI Semibold", 10F);
             dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.Padding = new Padding(0, 3, 0, 3);
             dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(220, 230, 242);
             dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(31, 58, 95);
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;

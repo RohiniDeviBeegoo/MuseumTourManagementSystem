@@ -30,7 +30,8 @@ namespace MuseumTourManagement.Forms
             dgvTours.Columns.Add("colStart", "Start");
             dgvTours.Columns.Add("colGuide", "Guide");
             dgvTours.Columns.Add("colStatus", "Status");
-            dgvTours.Columns[0].FillWeight = 30;
+            //ID column always fits its numbers, also on scaled screens
+            dgvTours.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
 
             dgvTours.Columns[2].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
 
