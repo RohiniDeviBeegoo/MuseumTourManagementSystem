@@ -4,6 +4,7 @@ using System.Globalization;
 
 namespace MuseumTourManagement.Forms
 {
+    //Form to find a booking by its ID and cancel it, built with Windows Forms (Microsoft, no date a)
     public partial class ManageBookingsForm : Form
     {
         private readonly TourManager _manager;
