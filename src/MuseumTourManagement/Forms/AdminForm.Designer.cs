@@ -487,7 +487,7 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvTours.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvTours.ColumnHeadersHeight = 36;
-            dgvTours.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTours.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI Semibold", 10F);
