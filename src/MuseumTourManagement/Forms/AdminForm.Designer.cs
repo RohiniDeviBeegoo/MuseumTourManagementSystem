@@ -64,22 +64,22 @@
             lblTourId = new Label();
             dgvTours = new DataGridView();
             lblAllTours = new Label();
-            pnlHeader = new Panel();
-            lblHeader = new Label();
-            pnlAccent = new Panel();
             tabExhibits = new TabPage();
             ucExhibits = new ExhibitsTab();
             tabGuides = new TabPage();
             ucGuides = new GuidesTab();
+            pnlHeader = new Panel();
+            lblHeader = new Label();
+            pnlAccent = new Panel();
             tabAdmin.SuspendLayout();
             tabTours.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)nudPrice).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudCapacity).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudDuration).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvTours).BeginInit();
-            pnlHeader.SuspendLayout();
             tabExhibits.SuspendLayout();
             tabGuides.SuspendLayout();
+            pnlHeader.SuspendLayout();
             SuspendLayout();
             // 
             // tabAdmin
@@ -473,6 +473,7 @@
             dataGridViewCellStyle1.BackColor = Color.FromArgb(243, 238, 227);
             dgvTours.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvTours.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTours.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvTours.BackgroundColor = Color.White;
             dgvTours.BorderStyle = BorderStyle.None;
             dgvTours.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -521,37 +522,6 @@
             lblAllTours.TabIndex = 0;
             lblAllTours.Text = "All tours, in time order";
             // 
-            // pnlHeader
-            // 
-            pnlHeader.BackColor = Color.FromArgb(31, 58, 95);
-            pnlHeader.Controls.Add(lblHeader);
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1105, 60);
-            pnlHeader.TabIndex = 1;
-            // 
-            // lblHeader
-            // 
-            lblHeader.AutoSize = true;
-            lblHeader.BackColor = Color.Transparent;
-            lblHeader.Font = new Font("Georgia", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblHeader.ForeColor = Color.White;
-            lblHeader.Location = new Point(492, 12);
-            lblHeader.Name = "lblHeader";
-            lblHeader.Size = new Size(120, 35);
-            lblHeader.TabIndex = 0;
-            lblHeader.Text = "Admin";
-            // 
-            // pnlAccent
-            // 
-            pnlAccent.BackColor = Color.FromArgb(201, 162, 39);
-            pnlAccent.Dock = DockStyle.Top;
-            pnlAccent.Location = new Point(0, 60);
-            pnlAccent.Name = "pnlAccent";
-            pnlAccent.Size = new Size(1105, 3);
-            pnlAccent.TabIndex = 2;
-            // 
             // tabExhibits
             // 
             tabExhibits.BackColor = Color.FromArgb(250, 247, 240);
@@ -592,6 +562,37 @@
             ucGuides.Size = new Size(1072, 625);
             ucGuides.TabIndex = 0;
             // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(31, 58, 95);
+            pnlHeader.Controls.Add(lblHeader);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 0);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(1105, 60);
+            pnlHeader.TabIndex = 1;
+            // 
+            // lblHeader
+            // 
+            lblHeader.AutoSize = true;
+            lblHeader.BackColor = Color.Transparent;
+            lblHeader.Font = new Font("Georgia", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblHeader.ForeColor = Color.White;
+            lblHeader.Location = new Point(492, 12);
+            lblHeader.Name = "lblHeader";
+            lblHeader.Size = new Size(120, 35);
+            lblHeader.TabIndex = 0;
+            lblHeader.Text = "Admin";
+            // 
+            // pnlAccent
+            // 
+            pnlAccent.BackColor = Color.FromArgb(201, 162, 39);
+            pnlAccent.Dock = DockStyle.Top;
+            pnlAccent.Location = new Point(0, 60);
+            pnlAccent.Name = "pnlAccent";
+            pnlAccent.Size = new Size(1105, 3);
+            pnlAccent.TabIndex = 2;
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(9F, 23F);
@@ -617,10 +618,10 @@
             ((System.ComponentModel.ISupportInitialize)nudCapacity).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudDuration).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvTours).EndInit();
-            pnlHeader.ResumeLayout(false);
-            pnlHeader.PerformLayout();
             tabExhibits.ResumeLayout(false);
             tabGuides.ResumeLayout(false);
+            pnlHeader.ResumeLayout(false);
+            pnlHeader.PerformLayout();
             ResumeLayout(false);
         }
 

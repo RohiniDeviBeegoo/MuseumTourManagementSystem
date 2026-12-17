@@ -85,7 +85,7 @@ namespace MuseumTourManagement.Forms
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvGuides.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvGuides.ColumnHeadersHeight = 36;
-            dgvGuides.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvGuides.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvGuides.Columns.AddRange(new DataGridViewColumn[] { colId, colName, colLanguages, colPhone });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;

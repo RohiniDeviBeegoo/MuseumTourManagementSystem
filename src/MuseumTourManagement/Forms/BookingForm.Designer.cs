@@ -399,6 +399,11 @@
             ForeColor = Color.FromArgb(43, 43, 43);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(802, 776);
+            CancelButton = btnCancel;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            StartPosition = FormStartPosition.CenterParent;
             Controls.Add(btnCancel);
             Controls.Add(pnlAccent);
             Controls.Add(pnlHeader);

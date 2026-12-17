@@ -30,7 +30,8 @@ namespace MuseumTourManagement.Forms
             dgvTours.Columns.Add("colStart", "Start");
             dgvTours.Columns.Add("colGuide", "Guide");
             dgvTours.Columns.Add("colStatus", "Status");
-            dgvTours.Columns[0].FillWeight = 30;
+            //ID column always fits its numbers, also on scaled screens
+            dgvTours.Columns[0].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
 
             dgvTours.Columns[2].AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
 
@@ -310,6 +311,17 @@ namespace MuseumTourManagement.Forms
         private void btnBack_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        //Esc closes the Admin form from any tab (the Back button on Tours tab is hidden on the other tabs)
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape)
+            {
+                Close();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         private void ShowError(Exception ex)

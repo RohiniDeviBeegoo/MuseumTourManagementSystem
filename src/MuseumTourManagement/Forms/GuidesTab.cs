@@ -29,6 +29,8 @@ namespace MuseumTourManagement.Forms
             FormStyle.GreyWhenDisabled(btnAdd);
             FormStyle.GreyWhenDisabled(btnUpdate);
             FormStyle.GreyWhenDisabled(btnRemove);
+            // Clicking a header must not sort the rows: rows are matched to guides by position
+            FormStyle.NoHeaderSort(dgvGuides);
         }
 
         // When the tab opens: read every guide from the database
