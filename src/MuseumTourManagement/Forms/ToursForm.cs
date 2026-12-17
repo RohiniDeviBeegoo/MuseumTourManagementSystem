@@ -47,6 +47,9 @@ namespace MuseumTourManagement.Forms
             dgvTours.StandardTab = true;
             dgvStops.StandardTab = true;
 
+            //the route is only a list to read, so its rows are never highlighted
+            dgvStops.SelectionChanged += (sender, e) => dgvStops.ClearSelection();
+
             _tourManager = tourManager;
             btnSearch.Click += btnSearch_Click;
             btnClear.Click += btnClear_Click;
