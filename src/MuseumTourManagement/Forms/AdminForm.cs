@@ -312,6 +312,17 @@ namespace MuseumTourManagement.Forms
             Close();
         }
 
+        //Esc closes the Admin form from any tab (the Back button on Tours tab is hidden on the other tabs)
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Escape)
+            {
+                Close();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
         private void ShowError(Exception ex)
         {
             if (ex is ArgumentException || ex is InvalidOperationException || ex is KeyNotFoundException)
