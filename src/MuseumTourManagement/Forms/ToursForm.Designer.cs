@@ -445,7 +445,7 @@
             txtQuestion.Location = new Point(17, 34);
             txtQuestion.MaxLength = 300;
             txtQuestion.Name = "txtQuestion";
-            txtQuestion.PlaceholderText = "Which tours are on 1 February?";
+            txtQuestion.PlaceholderText = "Which tours are on 28 June?";
             txtQuestion.Size = new Size(990, 30);
             txtQuestion.TabIndex = 0;
             // 
