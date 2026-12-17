@@ -19,7 +19,8 @@ namespace MuseumTourManagement.Forms
         {
             InitializeComponent();
             Load += GuidesTab_Load;
-            dgvGuides.SelectionChanged += dgvGuides_SelectionChanged;
+            dgvGuides.CellClick += dgvGuides_CellClick;
+            dgvGuides.KeyUp += dgvGuides_KeyUp;
             btnAdd.Click += btnAdd_Click;
             btnUpdate.Click += btnUpdate_Click;
             btnRemove.Click += btnRemove_Click;
@@ -83,6 +84,7 @@ namespace MuseumTourManagement.Forms
                 if (_shownGuides[i].GuideId == selectId)
                 {
                     dgvGuides.CurrentCell = dgvGuides.Rows[i].Cells[0];
+                    ShowSelectedGuide();
                     return;
                 }
             }
@@ -104,9 +106,28 @@ namespace MuseumTourManagement.Forms
             }
             return _shownGuides[index];
         }
+        
+        // A row was clicked (a header click has row -1 and is ignored)
+        private void dgvGuides_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+            ShowSelectedGuide();
+        }
+        
+        // Arrow keys, Page Up/Down, Home, End and Enter move through the rows
+        private void dgvGuides_KeyUp(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down || e.KeyCode == Keys.PageUp || e.KeyCode == Keys.PageDown || e.KeyCode == Keys.Home || e.KeyCode == Keys.End || e.KeyCode == Keys.Enter)
+            {
+                ShowSelectedGuide();
+            }
+        }
 
-        // A row was picked: show its details, and allow Update and Remove instead of Add
-        private void dgvGuides_SelectionChanged(object? sender, EventArgs e)
+        // Shows the guide on the selected row in the boxes, and allows Update and Remove
+        private void ShowSelectedGuide()
         {
             Guide? ex = SelectedGuide();
             if (ex == null)
