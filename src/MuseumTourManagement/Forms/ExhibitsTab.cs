@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Globalization;
 using System.Windows.Forms;
 using MuseumTourManagement.Core.Models;
@@ -14,12 +15,24 @@ namespace MuseumTourManagement.Forms
         private ExhibitData? _exhibitData;
         //the exhibits shown in dgvExhibits, in the same order as the rows
         private Exhibit[] _shownExhibits = new Exhibit[0];
+        //the exhibit whose details are in the boxes, or null when adding a new one (the same idea as _selectedTourId on the Tours tab)
+        private Exhibit? _selected;
+        //the grid's highlight colours from the Designer, shown only while an exhibit is shown
+        private readonly Color _highlightBack;
+        private readonly Color _highlightFore;
 
         public ExhibitsTab()
         {
             InitializeComponent();
+            _highlightBack = dgvExhibits.DefaultCellStyle.SelectionBackColor;
+            _highlightFore = dgvExhibits.DefaultCellStyle.SelectionForeColor;
             Load += ExhibitsTab_Load;
-            dgvExhibits.SelectionChanged += dgvExhibits_SelectionChanged;
+            //like the Tours tab: the details are shown when staff click a row or move with the keys,
+            //not when the grid selects a row by itself
+            dgvExhibits.CellClick += dgvExhibits_CellClick;
+            dgvExhibits.KeyUp += dgvExhibits_KeyUp;
+            dgvExhibits.ColumnHeaderMouseClick += dgvExhibits_ColumnHeaderMouseClick;
+            dgvExhibits.ColumnHeaderMouseDoubleClick += dgvExhibits_ColumnHeaderMouseClick;
             btnAdd.Click += btnAdd_Click;
             btnUpdate.Click += btnUpdate_Click;
             btnRemove.Click += btnRemove_Click;
@@ -33,6 +46,27 @@ namespace MuseumTourManagement.Forms
 
             //clicking a column header must not re-order the rows
             FormStyle.NoHeaderSort(dgvExhibits);
+
+            //Tab moves on to the next field instead of the next cell (the same as the Tours tab)
+            dgvExhibits.StandardTab = true;
+
+            //Tab goes down the details in the order they are shown; the ID box is read-only, so Tab skips it
+            dgvExhibits.TabIndex = 0;
+            txtExhibitId.TabStop = false;
+            txtName.TabIndex = 1;
+            cboType.TabIndex = 2;
+            txtArtist.TabIndex = 3;
+            txtPeriod.TabIndex = 4;
+            txtOrigin.TabIndex = 5;
+            txtTheme.TabIndex = 6;
+            txtRoom.TabIndex = 7;
+            txtDescription.TabIndex = 8;
+            chkOnDisplay.TabIndex = 9;
+            btnAdd.TabIndex = 10;
+            btnClear.TabIndex = 11;
+            btnUpdate.TabIndex = 12;
+            btnRemove.TabIndex = 13;
+            btnBack.TabIndex = 14;
         }
 
         //when the tab opens: read every exhibit from the database
@@ -46,16 +80,15 @@ namespace MuseumTourManagement.Forms
             _exhibitData = new ExhibitData();
             LoadExhibits(0);
 
-            //the grid selects its first row when the tab first appears, so clear it again once the tab is on screen
+            //the grid highlights its first row when the tab first appears, so clear it again once the tab is on screen
             BeginInvoke(new Action(() =>
             {
                 dgvExhibits.CurrentCell = null;
                 dgvExhibits.ClearSelection();
-                ClearBoxes();
             }));
         }
 
-        //reads every exhibit, shows them in the grid, then selects the given exhibit (0 = none)
+        //reads every exhibit, shows them in the grid, then shows the given exhibit (0 = none)
         private void LoadExhibits(int selectId)
         {
             if (_exhibitData == null)
@@ -79,43 +112,66 @@ namespace MuseumTourManagement.Forms
                 dgvExhibits.Rows.Add(ex.ExhibitId, ex.ExhibitName, ex.Type, ex.Room, ex.OnDisplay ? "Yes" : "No");
             }
 
-            //select the exhibit that was just added or updated, otherwise nothing
+            //show the exhibit that was just added or updated, otherwise nothing
             for (int i = 0; i < _shownExhibits.Length; i++)
             {
                 if (_shownExhibits[i].ExhibitId == selectId)
                 {
                     dgvExhibits.CurrentCell = dgvExhibits.Rows[i].Cells[0];
+                    ShowRow(i);
                     return;
                 }
             }
-            dgvExhibits.ClearSelection();
             ClearBoxes();
         }
 
-        //the exhibit on the selected row, or null if no row is selected
-        private Exhibit? SelectedExhibit()
+        //a row was clicked (row -1 is the header, so it is ignored)
+        private void dgvExhibits_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (dgvExhibits.SelectedRows.Count == 0)
+            if (e.RowIndex < 0)
             {
-                return null;
-            }
-            int index = dgvExhibits.SelectedRows[0].Index;
-            if (index < 0 || index >= _shownExhibits.Length)
-            {
-                return null;
-            }
-            return _shownExhibits[index];
-        }
-
-        //a row was picked: show its details, and allow Update and Remove instead of Add
-        private void dgvExhibits_SelectionChanged(object? sender, EventArgs e)
-        {
-            Exhibit? ex = SelectedExhibit();
-            if (ex == null)
-            {
-                ClearBoxes();
                 return;
             }
+            ShowRow(e.RowIndex);
+        }
+
+        //the keys that move to another row show that row's details
+        private void dgvExhibits_KeyUp(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down || e.KeyCode == Keys.PageUp || e.KeyCode == Keys.PageDown || e.KeyCode == Keys.Home || e.KeyCode == Keys.End)
+            {
+                if (dgvExhibits.CurrentRow != null)
+                {
+                    ShowRow(dgvExhibits.CurrentRow.Index);
+                }
+            }
+        }
+
+        //a header click gives the grid focus, and it then highlights row 1 by itself;
+        //when no exhibit is shown, remove that highlight once the click has finished
+        private void dgvExhibits_ColumnHeaderMouseClick(object? sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (_selected != null)
+            {
+                return;
+            }
+            BeginInvoke(new Action(() =>
+            {
+                dgvExhibits.CurrentCell = null;
+                dgvExhibits.ClearSelection();
+            }));
+        }
+
+        //shows the details of the exhibit on this row, and allows Update and Remove instead of Add
+        private void ShowRow(int rowIndex)
+        {
+            //the rows are in the same order as _shownExhibits (header clicks cannot re-order them)
+            if (rowIndex < 0 || rowIndex >= _shownExhibits.Length)
+            {
+                return;
+            }
+            Exhibit ex = _shownExhibits[rowIndex];
+            _selected = ex;
             txtExhibitId.Text = ex.ExhibitId.ToString(CultureInfo.InvariantCulture);
             txtName.Text = ex.ExhibitName;
             //-1 (nothing chosen) if the saved type is not one of the four in the list
@@ -130,9 +186,10 @@ namespace MuseumTourManagement.Forms
             SetEditing(true);
         }
 
-        //empties every box, ready to add a new exhibit
+        //empties every box and the grid's selection, ready to add a new exhibit
         private void ClearBoxes()
         {
+            _selected = null;
             txtExhibitId.Text = "(new)";
             txtName.Text = "";
             cboType.SelectedIndex = -1;
@@ -143,15 +200,23 @@ namespace MuseumTourManagement.Forms
             txtRoom.Text = "";
             txtDescription.Text = "";
             chkOnDisplay.Checked = true;
+            //CurrentCell too, otherwise the grid highlights the old row again when it next gets focus
+            dgvExhibits.CurrentCell = null;
+            dgvExhibits.ClearSelection();
             SetEditing(false);
         }
 
-        //editing = an exhibit is selected: Update and Remove are allowed, Add is not (the same as the Tours tab)
+        //editing = an exhibit is shown: Update and Remove are allowed, Add is not (the same as the Tours tab)
         private void SetEditing(bool editing)
         {
             btnAdd.Enabled = !editing;
             btnUpdate.Enabled = editing;
             btnRemove.Enabled = editing;
+
+            //the grid highlights row 1 by itself when it gets focus (for example a header click);
+            //with no exhibit shown, the highlight uses the normal row colours, so it cannot be seen
+            dgvExhibits.DefaultCellStyle.SelectionBackColor = editing ? _highlightBack : dgvExhibits.DefaultCellStyle.BackColor;
+            dgvExhibits.DefaultCellStyle.SelectionForeColor = editing ? _highlightFore : dgvExhibits.DefaultCellStyle.ForeColor;
         }
 
         //reads and checks the boxes; returns null after a message if something is wrong
@@ -209,10 +274,10 @@ namespace MuseumTourManagement.Forms
             }
         }
 
-        //Update: saves the changes to the selected exhibit
+        //Update: saves the changes to the exhibit shown in the boxes
         private void btnUpdate_Click(object? sender, EventArgs e)
         {
-            Exhibit? selected = SelectedExhibit();
+            Exhibit? selected = _selected;
             if (_exhibitData == null || selected == null)
             {
                 return;
@@ -241,10 +306,10 @@ namespace MuseumTourManagement.Forms
             }
         }
 
-        //Remove: deletes the selected exhibit after asking, unless it is still a stop on a tour
+        //Remove: deletes the exhibit shown in the boxes after asking, unless it is still a stop on a tour
         private void btnRemove_Click(object? sender, EventArgs e)
         {
-            Exhibit? selected = SelectedExhibit();
+            Exhibit? selected = _selected;
             if (_exhibitData == null || selected == null)
             {
                 return;
@@ -278,7 +343,6 @@ namespace MuseumTourManagement.Forms
         //Clear: empties the boxes, ready to add a new exhibit
         private void btnClear_Click(object? sender, EventArgs e)
         {
-            dgvExhibits.ClearSelection();
             ClearBoxes();
             txtName.Focus();
         }
