@@ -8,6 +8,7 @@ using System.Collections.Generic;
 namespace MuseumTourManagement.Data
 {
     // TourStopData talks to the database for the tour route (which exhibits a tour visits), using the TourStop stored procedures
+    // Calls stored procedures with typed parameters to prevent SQL injection (Microsoft, no date b; Microsoft, no date c; Microsoft, no date g)
     public class TourStopData
     {
         private readonly string _connectionString =

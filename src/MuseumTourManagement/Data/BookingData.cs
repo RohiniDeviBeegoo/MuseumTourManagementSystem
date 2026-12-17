@@ -9,7 +9,7 @@ namespace MuseumTourManagement.Data
 {
     // BookingData talks to the database for TourManager using the stored procedures.
     // It follows IBookingData, so TourManager never needs to know about SQL.
-
+    // Calls stored procedures with typed parameters to prevent SQL injection (Microsoft, no date b; Microsoft, no date c; Microsoft, no date g)
     public class BookingData : IBookingData
     {
         private readonly string _connectionString =

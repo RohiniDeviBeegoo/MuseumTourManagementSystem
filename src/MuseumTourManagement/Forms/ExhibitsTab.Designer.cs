@@ -97,7 +97,7 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvExhibits.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvExhibits.ColumnHeadersHeight = 36;
-            dgvExhibits.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvExhibits.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvExhibits.Columns.AddRange(new DataGridViewColumn[] { colId, colName, colType, colRoom, colOnDisplay });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;

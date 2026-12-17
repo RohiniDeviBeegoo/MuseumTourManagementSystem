@@ -7,6 +7,7 @@ using MuseumTourManagement.Core.Models;
 namespace MuseumTourManagement.Core.Agent
 {
     // MuseumPlugin holds the 3 read-only arms the AI agent can call
+    // Each arm is marked with KernelFunction (Eissa, 2025; Microsoft, no date d)
     public class MuseumPlugin
     {
         private readonly TourManager _tourManager;
