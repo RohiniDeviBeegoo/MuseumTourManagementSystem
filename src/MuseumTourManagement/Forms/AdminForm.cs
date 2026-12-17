@@ -21,6 +21,7 @@ namespace MuseumTourManagement.Forms
             FormStyle.GreyWhenDisabled(btnCancelTour);
             FormStyle.GreyWhenDisabled(btnRemove);
             _manager = manager;
+            tabAdmin.SelectedIndexChanged += tabAdmin_SelectedIndexChanged;
         }
 
         private void AdminForm_Load(object sender, EventArgs e)
@@ -40,6 +41,15 @@ namespace MuseumTourManagement.Forms
                 dgvTours.Columns[i].SortMode = DataGridViewColumnSortMode.NotSortable;
             }
 
+            LoadGuides();
+
+            LoadGrid();
+            ClearBoxes();
+        }
+
+        //Reads the guides from the database, so the Tours tab also sees guides added or changed in the Guides tab
+        private void LoadGuides()
+        {
             try
             {
                 _guides = new GuideData().GetGuides();
@@ -52,9 +62,17 @@ namespace MuseumTourManagement.Forms
             cboGuide.DisplayMember = "GuideName";
             cboGuide.ValueMember = "GuideId";
             cboGuide.DataSource = _guides;
+        }
 
-            LoadGrid();
-            ClearBoxes();
+        //going back to the Tours tab reloads the guides and the grid, in case the Guides tab changed them
+        private void tabAdmin_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (tabAdmin.SelectedTab == tabTours)
+            {
+                LoadGuides();
+                LoadGrid();
+                ClearBoxes();
+            }
         }
 
         private void LoadGrid()
