@@ -78,6 +78,15 @@ The program connects with the connection string named `DatabaseConnectionString`
 4. **Build → Rebuild Solution**. The Output window should show **0 failed**.
 5. Press **F5** (or the green ▶). The main menu opens.
 
+**Or from a terminal** (in the repository folder):
+
+```
+dotnet build src/MuseumTourManagement.slnx
+dotnet run --project src/MuseumTourManagement
+```
+
+**If Windows blocks the program** with *"An Application Control policy has blocked this file"* or *"Part of this app has been blocked"*: this is Windows **Smart App Control**, which blocks programs that are not code-signed. Any program built locally from source is unsigned, so this is not an error in the code. Run it on a computer where Smart App Control is off (Windows Security → App & browser control → Smart App Control), which is the usual setting on development and lab computers.
+
 If the program says it could not load the tours, the database has not been created yet (see section 3).
 
 ### Project structure
