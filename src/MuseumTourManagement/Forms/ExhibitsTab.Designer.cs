@@ -468,7 +468,6 @@
             ForeColor = Color.FromArgb(43, 43, 43);
             Name = "ExhibitsTab";
             Size = new Size(1072, 625);
-            Load += ExhibitsTab_Load_1;
             ((System.ComponentModel.ISupportInitialize)dgvExhibits).EndInit();
             ResumeLayout(false);
             PerformLayout();
