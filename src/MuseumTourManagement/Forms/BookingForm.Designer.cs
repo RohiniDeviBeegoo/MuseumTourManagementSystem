@@ -84,7 +84,7 @@
             cboTour.FormattingEnabled = true;
             cboTour.Location = new Point(127, 100);
             cboTour.Name = "cboTour";
-            cboTour.Size = new Size(288, 28);
+            cboTour.Size = new Size(460, 28);
             cboTour.TabIndex = 1;
             cboTour.SelectedIndexChanged += cboTour_SelectedIndexChanged_1;
             // 
