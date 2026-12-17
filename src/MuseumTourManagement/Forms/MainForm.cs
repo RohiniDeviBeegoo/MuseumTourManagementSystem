@@ -3,6 +3,7 @@ using MuseumTourManagement.Forms;
 
 namespace MuseumTourManagement;
 
+//Main menu form built with Windows Forms in Visual Studio (Microsoft, no date a)
 public partial class MainForm : Form
 {
     private readonly TourManager _manager;

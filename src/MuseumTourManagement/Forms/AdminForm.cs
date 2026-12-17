@@ -5,6 +5,7 @@ using System.Globalization;
 
 namespace MuseumTourManagement.Forms
 {
+    //Staff form to add, update, cancel and remove tours, built with Windows Forms (Microsoft, no date a)
     public partial class AdminForm : Form
     {
         private readonly TourManager _manager;
