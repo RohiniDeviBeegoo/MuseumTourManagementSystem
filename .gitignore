@@ -426,3 +426,8 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Operating system files (Mac and Windows)
+.DS_Store
+Thumbs.db
+desktop.ini
