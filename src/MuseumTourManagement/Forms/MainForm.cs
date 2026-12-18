@@ -4,6 +4,7 @@ using MuseumTourManagement.Forms;
 namespace MuseumTourManagement;
 
 //Main menu form built with Windows Forms in Visual Studio (Microsoft, no date a)
+//Background picture (media/MainForm_Background.jpeg) was generated with the AI tool Felo (Felo, 2026)
 public partial class MainForm : Form
 {
     private readonly TourManager _manager;
