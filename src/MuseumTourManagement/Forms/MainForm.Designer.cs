@@ -28,6 +28,7 @@ partial class MainForm
     /// </summary>
     private void InitializeComponent()
     {
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
         lblTitle = new Label();
         lblSubtitle = new Label();
         lblVisitors = new Label();
@@ -57,6 +58,7 @@ partial class MainForm
         // lblSubtitle
         // 
         lblSubtitle.AutoSize = true;
+        lblSubtitle.BackColor = Color.Transparent;
         lblSubtitle.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
         lblSubtitle.ForeColor = Color.FromArgb(43, 43, 43);
         lblSubtitle.Location = new Point(165, 97);
@@ -68,6 +70,7 @@ partial class MainForm
         // lblVisitors
         // 
         lblVisitors.AutoSize = true;
+        lblVisitors.BackColor = Color.Transparent;
         lblVisitors.Font = new Font("Segoe UI Semibold", 11F);
         lblVisitors.ForeColor = Color.FromArgb(31, 58, 95);
         lblVisitors.Location = new Point(275, 174);
@@ -79,6 +82,7 @@ partial class MainForm
         // lblStaff
         // 
         lblStaff.AutoSize = true;
+        lblStaff.BackColor = Color.Transparent;
         lblStaff.Font = new Font("Segoe UI Semibold", 11F);
         lblStaff.ForeColor = Color.FromArgb(31, 58, 95);
         lblStaff.Location = new Point(290, 452);
@@ -195,6 +199,8 @@ partial class MainForm
         AutoScaleDimensions = new SizeF(10F, 25F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = Color.FromArgb(250, 247, 240);
+        BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+        BackgroundImageLayout = ImageLayout.Stretch;
         CancelButton = btnExit;
         ClientSize = new Size(628, 723);
         Controls.Add(pnlAccent);
