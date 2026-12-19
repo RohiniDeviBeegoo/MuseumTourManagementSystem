@@ -6,6 +6,11 @@ CST2550 Group Coursework, Middlesex University Mauritius.
 
 ---
 
+## Video demonstration
+The video demonstration (MP4, 6:29) is in `media/CST2550_MuseumTourManagement_VideoDemo.mp4`.
+
+---
+
 ## 1. Requirements
 
 | Software | Version |
