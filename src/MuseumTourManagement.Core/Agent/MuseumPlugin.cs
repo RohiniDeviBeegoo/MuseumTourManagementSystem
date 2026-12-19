@@ -7,6 +7,7 @@ using MuseumTourManagement.Core.Models;
 namespace MuseumTourManagement.Core.Agent
 {
     // MuseumPlugin holds the 3 read-only arms the AI agent can call
+    // Each arm is marked with KernelFunction (Eissa, 2025; Microsoft, no date d)
     public class MuseumPlugin
     {
         private readonly TourManager _tourManager;
@@ -23,7 +24,7 @@ namespace MuseumTourManagement.Core.Agent
         [Description("Finds upcoming tours. Leave a filter empty to ignore it. Returns each tour's ID.")]
         public string FindTours(
             [Description("Day as yyyy-MM-dd")] string? day = null,
-            [Description("Theme, e.g. Inventions")] string? theme = null,
+            [Description("Theme, e.g. Painting")] string? theme = null,
             [Description("Language, e.g. English")] string? language = null,
             [Description("Only step-free tours")] bool stepFreeOnly = false,
             [Description("Highest adult ticket price")] decimal? maxPrice = null)

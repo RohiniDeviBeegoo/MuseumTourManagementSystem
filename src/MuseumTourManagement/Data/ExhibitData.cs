@@ -8,6 +8,7 @@ using System.Collections.Generic;
 namespace MuseumTourManagement.Data
 {
     // ExhibitData talks to the database for the Admin form, using the Exhibit stored procedures.
+    // Calls stored procedures with typed parameters to prevent SQL injection (Microsoft, no date b; Microsoft, no date c; Microsoft, no date g)
     public class ExhibitData
     {
         private readonly string _connectionString =

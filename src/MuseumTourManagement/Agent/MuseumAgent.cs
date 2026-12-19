@@ -10,6 +10,7 @@ namespace MuseumTourManagement.Agent
 {
     // MuseumAgent connects the AI to our 3 arms in MuseumPlugin
     // Today's date is set when the agent is created, so the form creates a new agent each time it opens
+    // AI agent built with Semantic Kernel (Eissa, 2025; Microsoft, no date d), connected to Gemini through its OpenAI-compatible endpoint (Google, no date)
     public class MuseumAgent
     {
         private const int MaxMessages = 10; // keep the system message + the last 10 messages
@@ -42,6 +43,7 @@ namespace MuseumTourManagement.Agent
             _history.AddSystemMessage(
                 "You are the Da Vinci Museum tour assistant. Today is "
                 + getNow().ToString("dddd yyyy-MM-dd", CultureInfo.InvariantCulture) + ". "
+                + "If a date has no year, use the next time that date comes after today. "
                 + "Answer only using the museum functions. You cannot book or cancel; "
                 + "tell visitors to use the booking form for that. "
                 + "If a function returns nothing, say so. Never invent tours or prices. "

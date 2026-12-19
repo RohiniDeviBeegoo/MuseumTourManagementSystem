@@ -2,6 +2,7 @@
 
 namespace MuseumTourManagement.Tests;
 
+// Each test sets the data, calls one method and checks the result (Microsoft, 2025b)
 [TestClass]
 public sealed class SimpleHashTableTests
 {
